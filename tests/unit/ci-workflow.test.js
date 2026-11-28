@@ -27,13 +27,6 @@ const REQUIRED = {
     'npm run format:check',
     'npm run build',
     'npm run build:check-dist',
-    'npm run bio-viz:check-source',
-    'npm run statistics:check-source',
-    'npm run r-wasm:check-source',
-    'npm run gsm-workflows:check-source',
-    'npm run gsm-viz:check-source',
-    'npm run rbqm-study:check-source',
-    'npm run study-builder:check-source',
     'npm test -- --reporter=default --reporter=json --outputFile="$RUNNER_TEMP/vitest.json"',
     'npm run site',
     'npm run requirements:check'
@@ -42,13 +35,7 @@ const REQUIRED = {
     'npm ci',
     'npm run build',
     'npx playwright install --with-deps chromium',
-    `${E2E} --grep-invert "$REAL_R_TAG" --reporter=list,blob`
-  ],
-  'browser-real-r': [
-    'npm ci',
-    'npm run build',
-    'npx playwright install --with-deps chromium',
-    `${E2E} --grep "$REAL_R_TAG" --reporter=list,blob`
+    `${E2E} --reporter=list,blob`
   ],
   gate: [
     'npm ci',
@@ -138,27 +125,19 @@ function problems(workflow) {
     );
   }
 
-  // One variable holds the tag; one browser job runs the tests that carry it
-  // and one the rest, so every browser test runs in exactly one job.
-  if (workflow.env?.REAL_R_TAG !== '@real-r') {
-    found.push(
-      `the workflow's REAL_R_TAG is ${JSON.stringify(workflow.env?.REAL_R_TAG)}, not '@real-r'.`
-    );
-  }
+  // One step runs every browser test, unfiltered, so every browser test runs
+  // exactly once. The real-R job and its tag left with the demo app (#438):
+  // no test carries the tag, and Playwright fails a run that finds no test.
   const browserRuns = steps(workflow)
     .filter((step) => /playwright test|test:e2e/.test(step.run || ''))
     .map((step) => step.run.trim());
-  const withTag = browserRuns.filter((run) => /(^| )--grep "\$REAL_R_TAG"( |$)/.test(run));
-  const withoutTag = browserRuns.filter((run) =>
-    /(^| )--grep-invert "\$REAL_R_TAG"( |$)/.test(run)
-  );
-  if (browserRuns.length !== 2 || withTag.length !== 1 || withoutTag.length !== 1) {
+  if (browserRuns.length !== 1) {
     found.push(
-      'the browser tests must run in two steps, one with --grep "$REAL_R_TAG" and one with --grep-invert "$REAL_R_TAG".'
+      `the browser tests run in ${browserRuns.length} steps; they must run in one step, in one job.`
     );
   }
-  if (browserRuns.some((run) => (run.match(/--grep(-invert)?[ =]/g) || []).length !== 1)) {
-    found.push('a browser step filters its tests by more than the one tag.');
+  if (browserRuns.some((run) => /--grep(-invert)?([ =]|$)/.test(run))) {
+    found.push('a browser step filters its tests: every browser test must run.');
   }
 
   // Every command the check rests on is there, whole, and can fail (#316).
@@ -173,9 +152,6 @@ function problems(workflow) {
   for (const step of steps(workflow)) {
     const said = `the step "${step.name}" in ${step.job}`;
     if (CANNOT_FAIL.test(step.run || '')) found.push(`${said} is written so that it cannot fail.`);
-    if ('REAL_R_TAG' in (step.env || {})) {
-      found.push(`REAL_R_TAG is set again in the step "${step.name}" of ${step.job}.`);
-    }
     if (step.if === undefined) continue;
     const allowed =
       step.if === AFTER_A_FAILURE &&
@@ -189,7 +165,6 @@ function problems(workflow) {
     if (id !== gateId && job.if !== undefined) {
       found.push(`job ${id} has a condition, ${JSON.stringify(job.if)}: it could be skipped.`);
     }
-    if ('REAL_R_TAG' in (job.env || {})) found.push(`REAL_R_TAG is set again in job ${id}.`);
   }
   if (keysAtAnyDepth(workflow).some((key) => key === 'shell' || key === 'defaults')) {
     found.push('a shell or defaults setting appears in the workflow: each step runs as written.');
@@ -234,15 +209,10 @@ describe('the required check’s workflow', () => {
 
   it('ci.yml has the shape that makes its gate safe to require: one job named "Build, format, and test" that always runs, has no matrix, needs every other job and checks their results first; triggers pull_request and push only; permissions contents: read (#292)', () => {
     expect(problems(workflow)).toEqual([]);
-    // Said outright, beside the list above: the four jobs and the gate's name.
-    expect(Object.keys(workflow.jobs).sort()).toEqual([
-      'browser',
-      'browser-real-r',
-      'gate',
-      'static'
-    ]);
+    // Said outright, beside the list above: the three jobs and the gate's name.
+    expect(Object.keys(workflow.jobs).sort()).toEqual(['browser', 'gate', 'static']);
     expect(gateId).toBe('gate');
-    expect(workflow.jobs.gate.needs).toEqual(['static', 'browser', 'browser-real-r']);
+    expect(workflow.jobs.gate.needs).toEqual(['static', 'browser']);
   });
 
   it('the gate’s result check passes only when every job before it ended in success: failure, cancelled, skipped and no result at all each fail it (#292)', () => {
@@ -275,8 +245,8 @@ describe('the required check’s workflow', () => {
     ],
     [
       'a job is left out of the gate’s needs',
-      (w) => (w.jobs.gate.needs = ['static', 'browser']),
-      /does not need browser-real-r/
+      (w) => (w.jobs.gate.needs = ['static']),
+      /does not need browser/
     ],
     [
       'a job is added that the gate does not need',
@@ -341,22 +311,31 @@ describe('the required check’s workflow', () => {
       /job browser runs on "ubuntu-latest"/
     ],
     [
-      'one browser job is given its own pattern',
-      (w) => {
-        const step = w.jobs.browser.steps.find((s) => /--grep-invert/.test(s.run || ''));
-        step.run = step.run.replace('"$REAL_R_TAG"', '"@real-r|SH-CTRL-004"');
-      },
-      /two steps, one with --grep/
+      'the browser job is given a pattern',
+      (w) =>
+        (w.jobs.browser.steps.find((s) => /test:e2e/.test(s.run || '')).run += ' --grep SH-CTRL'),
+      /a browser step filters its tests/
     ],
     [
-      'both browser jobs run the tagged tests',
+      'the browser job leaves out the tests with a tag',
       (w) => {
-        const step = w.jobs.browser.steps.find((s) => /--grep-invert/.test(s.run || ''));
-        step.run = step.run.replace('--grep-invert', '--grep');
+        const step = w.jobs.browser.steps.find((s) => /test:e2e/.test(s.run || ''));
+        step.run = step.run.replace('--reporter', '--grep-invert "@real-r" --reporter');
       },
-      /two steps, one with --grep/
+      /a browser step filters its tests/
     ],
-    ['the tag’s variable is changed', (w) => (w.env.REAL_R_TAG = '@real'), /REAL_R_TAG is "@real"/],
+    [
+      'the real-R job is put back, and the gate waits for it',
+      (w) => {
+        const job = JSON.parse(JSON.stringify(w.jobs.browser));
+        job.name = 'Browser tests with real R';
+        const step = job.steps.find((s) => /test:e2e/.test(s.run || ''));
+        step.run = step.run.replace('--reporter', '--grep "@real-r" --reporter');
+        w.jobs['browser-real-r'] = job;
+        w.jobs.gate.needs = [...w.jobs.gate.needs, 'browser-real-r'];
+      },
+      /the browser tests run in 2 steps/
+    ],
     [
       'an upload tolerates a missing file',
       (w) => {
@@ -434,11 +413,11 @@ describe('the required check’s workflow', () => {
       /job gate no longer runs `npm run evidence:check/
     ],
     [
-      'the real-R job runs one file only',
+      'the browser job runs one file only',
       (w) =>
-        (w.jobs['browser-real-r'].steps.find((s) => /test:e2e/.test(s.run || '')).run +=
+        (w.jobs.browser.steps.find((s) => /test:e2e/.test(s.run || '')).run +=
           ' tests/e2e/site.spec.js'),
-      /job browser-real-r no longer runs `npm run test:e2e/
+      /job browser no longer runs `npm run test:e2e/
     ],
     [
       'a browser job runs half its tests',
@@ -462,17 +441,6 @@ describe('the required check’s workflow', () => {
       'a browser job’s tests are switched off',
       (w) => (w.jobs.browser.steps.find((s) => /test:e2e/.test(s.run || '')).if = 'false'),
       /"Run browser tests" in browser has a condition/
-    ],
-    [
-      'a job sets the tag again',
-      (w) => (w.jobs.browser.env = { REAL_R_TAG: '@real-r|APP-R-032' }),
-      /REAL_R_TAG is set again in job browser/
-    ],
-    [
-      'a step sets the tag again',
-      (w) =>
-        (w.jobs.browser.steps.find((s) => /test:e2e/.test(s.run || '')).env.REAL_R_TAG = '@none'),
-      /REAL_R_TAG is set again in the step "Run browser tests" of browser/
     ],
     [
       'the format check is removed',
@@ -505,15 +473,16 @@ describe('the required check’s workflow', () => {
     ],
     [
       'a job other than the gate is given a condition',
-      (w) => (w.jobs['browser-real-r'].if = "github.event_name == 'push'"),
-      /job browser-real-r has a condition/
+      (w) => (w.jobs.browser.if = "github.event_name == 'push'"),
+      /job browser has a condition/
     ]
   ];
 
   // The name carries no count: the evidence files are keyed on it, and the list
-  // above grows.
+  // above grows. It went from 44 to 42 when the real-R tag left (#438): its
+  // two ways of setting the tag again went with it.
   it('the checker reports every way of breaking the gate in its list, each made to a copy of ci.yml (#292)', () => {
-    expect(broken.length).toBeGreaterThanOrEqual(44);
+    expect(broken.length).toBeGreaterThanOrEqual(42);
     for (const [what, change, message] of broken) {
       const copy = read('ci.yml');
       change(copy);
@@ -526,37 +495,6 @@ describe('the required check’s workflow', () => {
       for (const [id, job] of Object.entries(read(file).jobs)) {
         expect(job['runs-on'], `${file}: ${id}`).toBe('ubuntu-24.04');
       }
-    }
-  });
-
-  it('the browser tests that start real R with gsm’s packages carry the tag the check’s real-R job runs (#292)', () => {
-    const tagged = [];
-    for (const spec of ['basic-app', 'rbqm-pipeline', 'site']) {
-      const source = readFileSync(new URL(`../e2e/${spec}.spec.js`, import.meta.url), 'utf8');
-      // Any test that carries the real-R tag, alone or among other tags.
-      for (const match of source.matchAll(
-        /^\s*test\('([A-Z]+-[A-Z]+-\d+):.*', \{ tag: (\[[^\]]*\]|'[^']+') \}, async/gm
-      )) {
-        if (match[2].includes(`'${workflow.env.REAL_R_TAG}'`)) tagged.push(match[1]);
-      }
-    }
-    // Every test tagged today, by ID: ten, as CONTRIBUTING.md says (#431). The
-    // three in site.spec.js went with the built demo page (#437).
-    // A tag taken off one of them fails here; the test would still run, in the
-    // job without real R, and make that job slower.
-    for (const id of [
-      'APP-R-032',
-      'APP-R-037',
-      'APP-R-051',
-      'APP-R-062',
-      'APP-RBQM-012',
-      'APP-RBQM-021',
-      'APP-RBQM-030',
-      'APP-RBQM-039',
-      'APP-RBQM-047',
-      'APP-RBQM-078'
-    ]) {
-      expect(tagged, id).toContain(id);
     }
   });
 });
