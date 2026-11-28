@@ -1594,6 +1594,49 @@ export function renderDemoPage({ renderer, version }) {
   );
 }
 
+/**
+ * Where the demo app's old addresses on this site send a reader (#437). The
+ * app now lives at study.viz, so `demo/` keeps one page for each address the
+ * site used to serve the app at, and each sends the reader on to study.viz.
+ * Every build names the released study.viz, whether it is served at the site
+ * root, at dev/ or at pr/N/.
+ */
+export const DEMO_FORWARDS = Object.freeze({
+  'index.html': 'https://jwildfire.github.io/study.viz/',
+  'safety.viz-app.html': 'https://jwildfire.github.io/study.viz/study.viz-app.html'
+});
+
+/**
+ * A page that sends the reader on to another address (#437). GitHub Pages
+ * cannot answer with a redirect, so the page does it: its script replaces the
+ * address with the target and the old address's query and fragment (`?…` and
+ * `#…`, which pick a view in the app), so `demo/#rbqm` opens study.viz at
+ * `#rbqm` and the back button does not return to this page. A browser with no
+ * script follows the meta refresh to the target itself, and the canonical link
+ * and one sentence with the link say where the page went.
+ * @param {string} target The absolute address to send the reader to.
+ * @returns {string} The complete HTML document.
+ */
+export function renderForwardPage(target) {
+  const href = escapeHtml(target);
+  const script = JSON.stringify(target).replace(/</g, '\\u003c');
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The demo app has moved to study.viz</title>
+<link rel="canonical" href="${href}">
+<script>location.replace(${script} + location.search + location.hash);</script>
+<meta http-equiv="refresh" content="0; url=${href}">
+</head>
+<body>
+<p>The safety.viz demo app now lives at study.viz: <a href="${href}">${href}</a></p>
+</body>
+</html>
+`;
+}
+
 // Build the guide's on-page table of contents from its ## sections and their
 // ### subsections, nested one level (mirroring the API page's sticky TOC). The
 // ids come from extractHeadings, so they match mdBlock's heading ids exactly.
