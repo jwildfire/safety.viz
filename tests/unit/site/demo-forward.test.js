@@ -21,8 +21,11 @@ describe('the pages at demo/', () => {
       `<script>location.replace("${target}" + location.search + location.hash);</script>`
     );
     expect(script).toBeGreaterThan(0);
-    // A browser with no script follows the refresh, after the script has had its turn.
-    const refresh = html.indexOf(`<meta http-equiv="refresh" content="0; url=${target}">`);
+    // Only a browser with no script follows the refresh: it sits in a noscript
+    // element, so it cannot race the script and drop the query and fragment.
+    const refresh = html.indexOf(
+      `<noscript><meta http-equiv="refresh" content="0; url=${target}"></noscript>`
+    );
     expect(refresh).toBeGreaterThan(script);
     expect(html).toContain(`<link rel="canonical" href="${target}">`);
     // One sentence, with the link, in plain words.

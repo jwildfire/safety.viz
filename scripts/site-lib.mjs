@@ -1612,8 +1612,10 @@ export const DEMO_FORWARDS = Object.freeze({
  * address with the target and the old address's query and fragment (`?…` and
  * `#…`, which pick a view in the app), so `demo/#rbqm` opens study.viz at
  * `#rbqm` and the back button does not return to this page. A browser with no
- * script follows the meta refresh to the target itself, and the canonical link
- * and one sentence with the link say where the page went.
+ * script follows the meta refresh to the target itself; the refresh sits in a
+ * noscript element, so a browser that runs the script never follows it and
+ * cannot lose the query and fragment to it. The canonical link and one
+ * sentence with the link say where the page went.
  * @param {string} target The absolute address to send the reader to.
  * @returns {string} The complete HTML document.
  */
@@ -1628,7 +1630,7 @@ export function renderForwardPage(target) {
 <title>The demo app has moved to study.viz</title>
 <link rel="canonical" href="${href}">
 <script>location.replace(${script} + location.search + location.hash);</script>
-<meta http-equiv="refresh" content="0; url=${href}">
+<noscript><meta http-equiv="refresh" content="0; url=${href}"></noscript>
 </head>
 <body>
 <p>The safety.viz demo app now lives at study.viz: <a href="${href}">${href}</a></p>
@@ -1962,8 +1964,8 @@ function manifestFormatSection(version) {
     `<section class="manifest-format" id="format">` +
     `<h2>The manifest&#39;s format</h2>` +
     `<p>The manifest is written in format version ${escapeHtml(version)}. Version 2 lets a` +
-    ` second chart library publish its own chart list in the same format, so the demo app can` +
-    ` list its charts beside these, read from the same files through the same mapping. A` +
+    ` second chart library publish its own chart list in the same format, so an app that carries` +
+    ` both libraries, as study.viz does, can list its charts beside these, read from the same files through the same mapping. A` +
     ` library&#39;s chart list may leave out the domains: its charts read this standard set.` +
     ` The charts on this page use none of the fields version 2 adds, and each means what it` +
     ` meant in version 1. What a chart entry can say besides its domains and settings:</p>` +

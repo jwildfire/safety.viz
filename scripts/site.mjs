@@ -130,8 +130,9 @@ page(
 // Domains page (#139): the standard domain set and every chart's column needs,
 // rendered from the portfolio manifest — which is also served from the site
 // root, so a URL can quote the same file the bundle exports as `portfolio`.
-// It lists safety.viz's own charts: the other libraries' charts the demo app
-// carried are listed on study.viz's site, where the app now lives (#437).
+// It lists safety.viz's own charts only. bio.viz's charts, which the demo app
+// carried and this page listed until #437, are not listed here any more:
+// bio.viz's own site describes them, and study.viz has no Domains page yet.
 const manifestFile = path.join(rootDir, 'src/data/portfolio.json');
 const ownManifest = JSON.parse(readFileSync(manifestFile, 'utf8'));
 publishManifest(manifestFile, siteDir);

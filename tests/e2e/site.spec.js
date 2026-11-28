@@ -620,8 +620,8 @@ test.describe('docs site', () => {
       );
       // Every chart reads the standard set, so there is no section for charts
       // outside it, and the experimental Patient Journey Explorer is not listed (#165).
-      // Only safety.viz's charts are listed: the other libraries' charts are on
-      // study.viz's site, beside the demo app (#437).
+      // Only safety.viz's charts are listed. bio.viz's charts are not listed here
+      // any more (#437): bio.viz's own site describes them.
       await expect(page.locator('section.chart-needs h3')).toHaveText(
         modules.map((entry) => entry.title)
       );
