@@ -1,7 +1,6 @@
 // The safety.viz mark (#270, #436): the seven-hex mark the docs site serves as
-// its favicon and the demo app's header carries. It lives here, outside src/,
-// so the chart bundle does not carry it; the docs site's generators
-// (site-lib.mjs) and the demo app (src/app/styles.js) both import it from here.
+// its favicon. It lives here, outside src/, so the chart bundle does not carry
+// it; the docs site's generators (site-lib.mjs) import it from here.
 
 /** The seven-hex mark: a graphite centre and six hues of the spectrum. */
 export const LOGO_SVG =
@@ -16,7 +15,7 @@ export const LOGO_SVG =
   '</svg>';
 
 /**
- * The mark as an address a page can use for its favicon (#270): the docs site
- * and the demo app's page both do, so one tab's icon says both are safety.viz.
+ * The mark as an address a page can use for its favicon (#270): every page of
+ * the docs site does.
  */
 export const LOGO_HREF = `data:image/svg+xml,${encodeURIComponent(LOGO_SVG).replace(/'/g, '%27')}`;

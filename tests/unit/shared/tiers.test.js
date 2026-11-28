@@ -1,25 +1,23 @@
 import { describe, it, expect } from 'vitest';
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
-import os from 'node:os';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_TIER, TIERS, isBelow, tierNoteOf, tierOf } from '../../../src/tiers.js';
 import { checkTiers, tierProblems } from '../../../scripts/tiers.mjs';
-import { chartTiers } from '../../../scripts/app-libraries.mjs';
 
 // The status ladder (#272, obot.roadmap#403): Qualified, Exploratory,
-// Experimental, Prototype. A chart's or a tab's rung is stored once, as `tier`
-// in site/config.json. These tests hold the field, the default and the refused
-// word. They moved here from tests/unit/app/ (#436) with their names unchanged;
-// the tests of the rung reaching the app stay there.
+// Experimental, Prototype. A chart's rung is stored once, as `tier` in
+// site/config.json. These tests hold the field, the default and the refused
+// word. They moved here from tests/unit/app/ (#436). With the demo app gone
+// (#438), APP-TIER-002 and 003 hold the charts' entries alone.
 
 const rootDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const config = JSON.parse(readFileSync(path.join(rootDir, 'site/config.json'), 'utf8'));
 const copy = (value) => JSON.parse(JSON.stringify(value));
 const renderer = (module, from = config) => from.renderers.find((entry) => entry.module === module);
 
-// The sentences of the approved design's table, one for each thing below
-// Exploratory that ships in the app.
+// The sentences of the approved design's table, one for each chart below
+// Exploratory that has a reason.
 const REASONS = {
   'time-to-event':
     'Experimental until an external clinical review confirms its Kaplan–Meier estimates.',
@@ -28,8 +26,7 @@ const REASONS = {
   'nep-explorer': 'Experimental until its kidney-injury staging has had a clinical review.',
   'participant-profile':
     'Experimental: what it lists for a participant, and how, may still change.',
-  'qt-explorer': 'Experimental: its settings and its table may still change.',
-  rbqm: 'Experimental: new in 1.10. R runs in the browser, and what the tab shows may still change.'
+  'qt-explorer': 'Experimental: its settings and its table may still change.'
 };
 
 describe('the status ladder: the rung an entry stands on', () => {
@@ -54,8 +51,8 @@ describe('the status ladder: the rung an entry stands on', () => {
     expect(tierNoteOf(null)).toBeNull();
   });
 
-  it('APP-TIER-002: the site’s configuration stores a rung as one field: no entry carries the two flags it replaced, the five Experimental charts and the RBQM tab say why, and the one Prototype is the Patient Journey Explorer (#272)', () => {
-    const entries = [...config.appTabs, ...config.renderers];
+  it('APP-TIER-002: the site’s configuration stores a rung as one field: no entry carries the two flags it replaced, the five Experimental charts say why, and the one Prototype is the Patient Journey Explorer (#272)', () => {
+    const entries = config.renderers;
     for (const entry of entries) {
       expect(entry, entry.module || entry.id).not.toHaveProperty('experimental');
       expect(entry, entry.module || entry.id).not.toHaveProperty('prototype');
@@ -76,7 +73,7 @@ describe('the status ladder: the rung an entry stands on', () => {
     expect(tierProblems(config)).toEqual([]);
   });
 
-  it('APP-TIER-003: an entry that says "qualified" stops the build with a sentence naming it, in the site’s configuration or in a library’s own list, and so do a retired flag, a word that is no rung and an Experimental entry with no reason (#272, #309)', () => {
+  it('APP-TIER-003: an entry that says "qualified" stops the build with a sentence naming it, in the site’s configuration, and so do a retired flag, a word that is no rung and an Experimental entry with no reason (#272)', () => {
     const qualified = copy(config);
     renderer('histogram', qualified).tier = 'qualified';
     expect(tierProblems(qualified)).toEqual([
@@ -85,22 +82,6 @@ describe('the status ladder: the rung an entry stands on', () => {
         'to point at. Say "exploratory", "experimental" or "prototype".'
     ]);
     expect(() => checkTiers(qualified)).toThrow(/Safety Histogram says tier "qualified"/);
-    expect(() => chartTiers({ config: qualified })).toThrow(/Nothing in safety\.viz is qualified/);
-    // A further library's own entry is refused the word as well (#309).
-    const script = path.join(mkdtempSync(path.join(os.tmpdir(), 'sv-tiers-')), 'claims.js');
-    writeFileSync(
-      script,
-      'var Claims = { portfolio: { modules: { sure: { tier: "qualified" } } } };'
-    );
-    expect(() =>
-      chartTiers({
-        libraries: [{ name: 'claims', global: 'Claims', path: path.relative(rootDir, script) }]
-      })
-    ).toThrow('claims: sure says tier "qualified". Nothing in safety.viz is qualified');
-    // A tab is named as a tab.
-    const tab = copy(config);
-    tab.appTabs[0].tier = 'qualified';
-    expect(tierProblems(tab)[0]).toContain('the RBQM tab says tier "qualified"');
 
     const flagged = copy(config);
     renderer('histogram', flagged).experimental = true;
