@@ -3,12 +3,12 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync, statSync } from 'no
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { renderShell } from '../../../scripts/site-lib.mjs';
 import {
   DEMO_APP_FONTS,
   publishDemoAppFonts,
-  renderDemoAppPage,
-  renderShell
-} from '../../../scripts/site-lib.mjs';
+  renderDemoAppPage
+} from '../../../scripts/demo-app.mjs';
 import { APP_LIBRARIES, chartLinks, libraryManifest } from '../../../scripts/app-libraries.mjs';
 import { BIO_VIZ, readRecord } from '../../../scripts/vendor-lib.mjs';
 import { SITE } from '../../../src/app/site.js';

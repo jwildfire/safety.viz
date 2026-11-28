@@ -22,7 +22,7 @@ import {
 import { builderSourceExpression } from '../../../scripts/builder-lib.mjs';
 import { APP_STATISTICS, SCENARIO, derivedFrom } from '../../../scripts/app-statistics-lib.mjs';
 import { renderAppHtml } from '../../../scripts/build-app.mjs';
-import { renderDemoAppPage } from '../../../scripts/site-lib.mjs';
+import { renderDemoAppPage } from '../../../scripts/demo-app.mjs';
 
 // R on request, as the pages wire it (#183, obot.roadmap#366): the vendored
 // statistics file R in the browser is given, the desktop-R results the browser

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import manifest from '../../../src/data/portfolio.json';
 import { APP_LIBRARIES, chartTiers, libraryManifest } from '../../../scripts/app-libraries.mjs';
 import { renderAppHtml } from '../../../scripts/build-app.mjs';
-import { renderDemoAppPage } from '../../../scripts/site-lib.mjs';
+import { renderDemoAppPage } from '../../../scripts/demo-app.mjs';
 
 // The status ladder reaches the app (#272, obot.roadmap#403): the app build
 // hands every rung to the page. The tests of the field, the default and the

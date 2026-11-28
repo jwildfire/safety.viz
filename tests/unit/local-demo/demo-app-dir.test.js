@@ -2,8 +2,12 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import { mkdtempSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { buildDemoAppDir, LOCAL_LINKS, LOCAL_SITE } from '../../../scripts/demo-app.mjs';
-import { renderDemoAppPage } from '../../../scripts/site-lib.mjs';
+import {
+  buildDemoAppDir,
+  LOCAL_LINKS,
+  LOCAL_SITE,
+  renderDemoAppPage
+} from '../../../scripts/demo-app.mjs';
 import {
   APP_LIBRARIES,
   RBQM_CHARTS,
