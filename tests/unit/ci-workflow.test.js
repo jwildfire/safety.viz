@@ -479,8 +479,9 @@ describe('the required check’s workflow', () => {
   ];
 
   // The name carries no count: the evidence files are keyed on it, and the list
-  // above grows. It went from 44 to 42 when the real-R tag left (#438): its
-  // two ways of setting the tag again went with it.
+  // above grows. It went from 44 to 42 when the real-R tag left (#438): the
+  // five ways that were about the tag went, and three came in (the browser job
+  // given a pattern, tagged tests left out, the real-R job put back).
   it('the checker reports every way of breaking the gate in its list, each made to a copy of ci.yml (#292)', () => {
     expect(broken.length).toBeGreaterThanOrEqual(42);
     for (const [what, change, message] of broken) {
