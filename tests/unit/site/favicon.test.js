@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { LOGO_HREF, LOGO_SVG } from '../../../scripts/site-mark.mjs';
-import { renderDemoAppPage, renderShell } from '../../../scripts/site-lib.mjs';
+import { renderShell } from '../../../scripts/site-lib.mjs';
+import { renderDemoAppPage } from '../../../scripts/demo-app.mjs';
 
 // One favicon for the docs site and the demo app (#270, obot.roadmap#402): the
 // seven-hex mark the app's header carries.

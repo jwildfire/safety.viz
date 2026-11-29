@@ -1,6 +1,6 @@
 {
   "module": "time-to-event",
-  "generatedAt": "2026-11-28T04:36:27.908Z",
+  "generatedAt": "2026-11-29T13:04:18.590Z",
   "environment": {
     "os": "linux 7.0.0-1020-azure",
     "node": "v22.23.5",
@@ -8,8 +8,8 @@
     "chromium": "149.0.7827.55"
   },
   "run": {
-    "id": "46108288040",
-    "url": "https://github.com/jwildfire/safety.viz/actions/runs/46108288040"
+    "id": "46265454018",
+    "url": "https://github.com/jwildfire/safety.viz/actions/runs/46265454018"
   },
   "records": [
     {
@@ -90,14 +90,6 @@
       "status": "pass",
       "requirementIds": ["APP-BIO-008"],
       "issueRefs": [],
-      "screenshots": []
-    },
-    {
-      "test": "APP-BIO-012: the built demo page serves bio.viz’s vendored bundle beside the app, whole but for its source-map comment, lists the biomarker charts in their own tab and holds at a 390px viewport (#182)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-BIO-012"],
-      "issueRefs": [182],
       "screenshots": []
     },
     {
@@ -213,75 +205,11 @@
       "screenshots": []
     },
     {
-      "test": "APP-LIB-026: on the built demo page, when bio.viz’s script does not load, the safety charts mount as before and the page says the biomarker charts are not shown and why, in every view (#193)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-LIB-026"],
-      "issueRefs": [193],
-      "screenshots": []
-    },
-    {
       "test": "APP-LIB-037: on the demo app as it opens no tab is grey: Biomarkers is pink and RBQM amber, the colours the rule gives them, the biomarker chart names and the chart’s card carry their tab’s colour, and the standard domains’ tabs keep theirs (#268)",
       "suite": "browser",
       "status": "pass",
       "requirementIds": ["APP-LIB-037"],
       "issueRefs": [268],
-      "screenshots": []
-    },
-    {
-      "test": "APP-LIB-038: on the built demo page, after study.builder’s script did not load, Build a study says so, and opened again it asks for the script again and shows the builder (#408)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-LIB-038"],
-      "issueRefs": [408],
-      "screenshots": []
-    },
-    {
-      "test": "APP-LIB-039: on the built demo page each visit to the Overview tab releases the viewer of the visit before: six visits leave no more of the viewer’s watchers on the page than one (#408)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-LIB-039"],
-      "issueRefs": [408],
-      "screenshots": []
-    },
-    {
-      "test": "APP-LIB-040: as the built demo page opens it fetches study.builder’s script and its list of ready-made studies, for the study chip’s list, and study.viewer’s script, and no study; opening the chip’s list and the Overview tab fetches nothing more, and a ready-made study is fetched when the reader opens it (#408)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-LIB-040"],
-      "issueRefs": [408],
-      "screenshots": []
-    },
-    {
-      "test": "APP-LIB-041: on the built demo page the app says a study is made by a modified copy of gsm.datasim 2.1.0, on the Build a study button and as Made by on the card of each ready-made study; each of the three opens with no R and with the key it had in study.builder v0.5.0 (#423)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-LIB-041"],
-      "issueRefs": [423],
-      "screenshots": []
-    },
-    {
-      "test": "APP-LIB-042: on the built demo page the builder offers CDISC’s five example protocols and shows the schedule of the one tried; CDISC’s attribution is on the page once, in the widget’s own words, under the list of protocols and then under the schedule, and the app’s line is not drawn beside it; the studies feed is fetched once, when the builder is opened (#428)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-LIB-042"],
-      "issueRefs": [428],
-      "screenshots": []
-    },
-    {
-      "test": "APP-LIB-043: on the built demo page the card of the ready-made study that follows the CDISC pilot protocol names the protocol and carries CDISC’s attribution, as study.builder’s Protocol view does and its Schedule view does under the grid, once; the card of a study with no protocol carries none (#428)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-LIB-043"],
-      "issueRefs": [428],
-      "screenshots": []
-    },
-    {
-      "test": "APP-LIB-044: on the built demo page each of the three ready-made studies, opened with no R, lists on its Overview under “What a study built here is, and is not” no sentence that names gsm.datasim without saying it is the modified copy, and its own notes are among them (#428)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-LIB-044"],
-      "issueRefs": [428],
       "screenshots": []
     },
     {
@@ -413,59 +341,11 @@
       "screenshots": []
     },
     {
-      "test": "APP-LOAD-022: the built site serves every demo study beside the app, and the app loads each (#159)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-LOAD-022"],
-      "issueRefs": [159],
-      "screenshots": []
-    },
-    {
       "test": "APP-LOAD-026: loading a study and starting R send nothing beyond what R and its statistics file need: from the first file chosen until five quiet seconds after the last action, every request the page and its workers make is a GET or HEAD with no body, no query and no header the browser did not set itself, for the statistics file on the page’s own host or for one of the files webR asks for on webr.r-wasm.org; no address names a participant, and neither the page nor its workers open a socket (#196)",
       "suite": "browser",
       "status": "pass",
       "requirementIds": ["APP-LOAD-026"],
       "issueRefs": [196],
-      "screenshots": []
-    },
-    {
-      "test": "APP-LOAD-029: on the built demo page a study built in real R with Labs, Vital signs and ECGs turned off, and loaded into the demo over a ready-made study, leaves none of that study’s files: no labs, vital signs or ECG file is placed, set aside or kept raw, and every loaded file is one the built study has (#405)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-LOAD-029"],
-      "issueRefs": [405],
-      "screenshots": []
-    },
-    {
-      "test": "APP-LOAD-029: on the built demo page a study replaces the one before it, whatever kind either is: after each switch between the demo studies, a reader’s own files and two ready-made simulated studies, the files and rows loaded are those the study has when it is opened on an empty page (#405)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-LOAD-029"],
-      "issueRefs": [405],
-      "screenshots": []
-    },
-    {
-      "test": "APP-LOAD-030: on the built demo page, with a ready-made simulated study in use, the Overview tab has both faces, the study view first; the Files face lists the study’s files and has the file picker and Reset; Choose files on the Studies view opens the file chooser; and Reset clears the study to the empty drop zone and leaves it in the list, to open again as it was (#405)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-LOAD-030"],
-      "issueRefs": [405],
-      "screenshots": []
-    },
-    {
-      "test": "APP-LOAD-031: on the built demo page the footer and the page’s description name Build a study beside the RBQM tab as what downloads R’s packages from repo.r-wasm.org (#424)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-LOAD-031"],
-      "issueRefs": [424],
-      "screenshots": []
-    },
-    {
-      "test": "APP-LOAD-032: on the built demo page the side panel beside the open builder says what is loaded: 4 files for the pilot study, and for PILOT-PROTOCOL its 17, the standard files with the raw ones, as the Files face lists them; and no raw file of a simulated study is called \"not recognised\" (#427)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-LOAD-032"],
-      "issueRefs": [427],
       "screenshots": []
     },
     {
@@ -677,14 +557,6 @@
       "screenshots": []
     },
     {
-      "test": "APP-PAGE-013: the built demo app is its own page at demo/, mounted on the demo study with every chart of both libraries and no console errors (#150, #182)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-PAGE-013"],
-      "issueRefs": [],
-      "screenshots": []
-    },
-    {
       "test": "APP-PAGE-021: the app’s own parts are a header and a footer, so the chart has the page’s width (#150)",
       "suite": "browser",
       "status": "pass",
@@ -725,35 +597,11 @@
       "screenshots": []
     },
     {
-      "test": "APP-PAGE-028: the hosted app fetches its typefaces from beside it as it opens, and nothing once a file is chosen, whatever script its names are in (#165)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-PAGE-028"],
-      "issueRefs": [165],
-      "screenshots": []
-    },
-    {
       "test": "APP-PAGE-029: the header sets the Demo app link apart with a border and an arrow, and still fits a phone (#172)",
       "suite": "browser",
       "status": "pass",
       "requirementIds": ["APP-PAGE-029"],
       "issueRefs": [172],
-      "screenshots": []
-    },
-    {
-      "test": "APP-PAGE-030: on the built demo page a chart’s footnote sits under the chart, its link opens in a new tab and the app keeps its study and its chart; at a 390px viewport the footnote wraps and the page does not scroll sideways (#246)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-PAGE-030"],
-      "issueRefs": [246],
-      "screenshots": []
-    },
-    {
-      "test": "APP-PAGE-031: on the built demo page every chart’s footnote leads where its pages are: each safety chart’s test evidence, and the clinical guide of the six that have one, are pages the site serves; a biomarker chart’s test evidence is on bio.viz’s site (#246)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-PAGE-031"],
-      "issueRefs": [246],
       "screenshots": []
     },
     {
@@ -797,14 +645,6 @@
       "screenshots": []
     },
     {
-      "test": "APP-PAGE-039: the docs pages and the demo app serve the same favicon, the hex mark, and the app’s wordmark leads to the docs home (#270)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-PAGE-039"],
-      "issueRefs": [270],
-      "screenshots": []
-    },
-    {
       "test": "APP-PAGE-040: at phone width a direct link to a tab or a chart opens with it in view in its row, and every tab and chart name is at least 44 pixels tall; at 1,280 pixels they are as they were (#271)",
       "suite": "browser",
       "status": "pass",
@@ -813,67 +653,11 @@
       "screenshots": []
     },
     {
-      "test": "APP-PAGE-044: on the built demo page at 1,280 pixels there is no line on first open, the chart starts under the header, and the header is one row with every tab on it (#321)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-PAGE-044"],
-      "issueRefs": [321],
-      "screenshots": []
-    },
-    {
-      "test": "APP-PAGE-044: on the built demo page, on first open, no cookie is set and nothing is in local or session storage; the one database in the browser is the one study.builder’s script makes as the page opens, named \"study.builder\", and it holds no record (#431)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-PAGE-044"],
-      "issueRefs": [431],
-      "screenshots": []
-    },
-    {
       "test": "APP-PAGE-044: the app opens straight on its first chart: no line stands between the header and the view on first open, on any tab, and nothing is written to the browser’s storage (#321)",
       "suite": "browser",
       "status": "pass",
       "requirementIds": ["APP-PAGE-044"],
       "issueRefs": [321],
-      "screenshots": []
-    },
-    {
-      "test": "APP-PAGE-045: on the built demo page a ready-made study whose file cannot be fetched says so under the chip, on the chart the reader is on, and the study in use stays (#407)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-PAGE-045"],
-      "issueRefs": [407],
-      "screenshots": []
-    },
-    {
-      "test": "APP-PAGE-046: on the built demo page a slow study opened first does not replace the one chosen after it (#407)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-PAGE-046"],
-      "issueRefs": [407],
-      "screenshots": []
-    },
-    {
-      "test": "APP-PAGE-047: on the built demo page the chip’s list closes on a click elsewhere, on Escape with the keyboard elsewhere, and on a change of tab, and so does the i’s card (#407)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-PAGE-047"],
-      "issueRefs": [407],
-      "screenshots": []
-    },
-    {
-      "test": "APP-PAGE-048: on the built demo page at 390 pixels the chip’s list and the i’s card open inside the page, and the page does not scroll sideways (#407)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-PAGE-048"],
-      "issueRefs": [407],
-      "screenshots": []
-    },
-    {
-      "test": "APP-PAGE-049: on the built demo page the header is one row at 1,280 and at 1,440 pixels, no taller than with room to spare, for each demo study, a reader’s own files and each ready-made study, in the page’s own typefaces, and in wide ones wherever its parts fit with the chip at its narrowest; the chip’s name is cut before the label or a tab drops, with the whole name on hover; the words Demo app are drawn below 1,200 pixels, from 1,440, and in a header with no chip (#416)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-PAGE-049"],
-      "issueRefs": [416],
       "screenshots": []
     },
     {
@@ -905,14 +689,6 @@
       "suite": "browser",
       "status": "pass",
       "requirementIds": ["APP-R-009"],
-      "issueRefs": [183],
-      "screenshots": []
-    },
-    {
-      "test": "APP-R-014: the built demo page shows the control that starts R with the biomarker charts, serves the statistics file beside the app as it was vendored, says what the app promises, and starts R when pressed (#183)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-R-014"],
       "issueRefs": [183],
       "screenshots": []
     },
@@ -1133,14 +909,6 @@
       "screenshots": []
     },
     {
-      "test": "APP-RBQM-031: the built demo page carries the RBQM tab, which says it is Experimental on the corner of its view, and serves everything the tab asks for from beside the app: the pipeline’s R and each workflow file as the repository has it, and gsm.viz’s bundle. Nothing of it is asked for before the press. On the RBQM study, Start R starts real R from the page as built, with gsm’s packages from beside the app, and the overview, the scatter plot and the bar chart are drawn (#235)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-RBQM-031"],
-      "issueRefs": [235],
-      "screenshots": []
-    },
-    {
       "test": "APP-RBQM-036: a reader’s own raw files, with no demo study: files chosen from disk on the Overview tab are kept as raw files, each card naming the raw domain it was placed in and one that lacks a column naming the column; a file of no raw domain dropped there is no raw file; the Overview tab’s card says which metrics the files support before R is started, in the words desktop R said after running; Start R on the RBQM tab then draws the two adverse event metrics and says of each other metric which file it needs (#236, #281, #282)",
       "suite": "browser",
       "status": "pass",
@@ -1253,110 +1021,6 @@
       "screenshots": []
     },
     {
-      "test": "APP-RBQM-084: on the built demo page, in real R, the RBQM tab runs its metrics on READY-P1 at the snapshot the chip names and Run details says that snapshot’s date: 2012-06-30, snapshot 6 of 6, as it opens, and 2012-01-31, snapshot 1 of 6, once the reader chooses the first; eight metrics run at each (#427)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-RBQM-084"],
-      "issueRefs": [427],
-      "screenshots": []
-    },
-    {
-      "test": "APP-STUDY-001: on the built demo page an earlier snapshot of a ready-made study chosen on the Overview tab is the one the charts draw and the RBQM tab holds, and the study chip says which on every tab: READY-P1 at snapshot 1 of 6 has 2 participants in the charts where the last has 29; choosing the last brings its 29 back (#406)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-STUDY-001"],
-      "issueRefs": [406],
-      "screenshots": []
-    },
-    {
-      "test": "APP-STUDY-002: on the built demo page a second study opens on its own last snapshot: PILOT-PROTOCOL opened after READY-P1 at snapshot 3 of 6 reads 7 of 7, with its own 81 participants in the charts (#406)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-STUDY-002"],
-      "issueRefs": [406],
-      "screenshots": []
-    },
-    {
-      "test": "APP-STUDY-003: on the built demo page at 1,280 pixels the snapshot’s words sit under the study’s name in the chip, and the header keeps the row it had for READY-P1 (#406)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-STUDY-003"],
-      "issueRefs": [406],
-      "screenshots": []
-    },
-    {
-      "test": "APP-STUDY-007: on the built demo page a reader’s own files, and then Reset, chosen while a slow ready-made study is on its way are what the page shows when the study arrives: the study is dropped, and the page stops saying it is opening (#427)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-STUDY-007"],
-      "issueRefs": [427],
-      "screenshots": []
-    },
-    {
-      "test": "APP-STUDY-007: on the built demo page a ready-made study chosen from the chip’s list while a demo study’s file is still held says \"Opening READY-P2…\" under the chip, from the press until the study lands; the demo study, arriving after it, is dropped (#431)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-STUDY-007"],
-      "issueRefs": [431],
-      "screenshots": []
-    },
-    {
-      "test": "APP-STUDY-008: on the built demo page a ready-made study whose file cannot be fetched is said under the chip in the app’s own sentence: which study, what could not be fetched, and that the study in use is unchanged; nothing on the page speaks of a form (#427)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-STUDY-008"],
-      "issueRefs": [427],
-      "screenshots": []
-    },
-    {
-      "test": "APP-STUDY-009: on the built demo page a demo study whose file cannot be fetched says so under the chip, on the chart the reader is on, and the study in use stays (#427)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-STUDY-009"],
-      "issueRefs": [427],
-      "screenshots": []
-    },
-    {
-      "test": "APP-STUDY-010: on the built demo page, after study.builder’s script did not load as the page opened, opening Build a study once it can be fetched brings the list back: the Studies view names the three ready-made studies and no longer says they could not be listed, and the chip’s list offers them; the sentence ends in one full stop (#427)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-STUDY-010"],
-      "issueRefs": [427],
-      "screenshots": []
-    },
-    {
-      "test": "APP-STUDY-010: on the built demo page, when the list of ready-made studies is answered 404, the Studies view says their list came back empty where the page’s list of studies names them, and lists none; once the list can be fetched, opening Build a study brings them back and the sentence goes (#431)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-STUDY-010"],
-      "issueRefs": [431],
-      "screenshots": []
-    },
-    {
-      "test": "APP-STUDY-011: on the built demo page the chip marks a simulated study as simulated on every tab: \"Simulated · Snapshot 6 of 6\" under READY-P1 on a chart, on the RBQM tab and on the Overview, \"Simulated\" alone under READY-P2, and nothing under a demo study or a reader’s own files; at 1,280 pixels the header is still one row, no taller than with room to spare (#427)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-STUDY-011"],
-      "issueRefs": [427],
-      "screenshots": []
-    },
-    {
-      "test": "APP-STUDY-012: on the built demo page, with READY-P1 in use, three mapping rows set to \"not mapped\" on the Files face (Severity in adae.csv, and Unit and ALT in adlb-advs.csv) and a file set aside by hand (adeg.csv) are as the reader left them when another snapshot is chosen: the rows are still not mapped, the file is still set aside, the study’s card counts as many charts ready as before the change and not all of them again, and no note is on the page (#431)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-STUDY-012"],
-      "issueRefs": [431],
-      "screenshots": []
-    },
-    {
-      "test": "APP-STUDY-014: on the built demo page, with READY-P2 in use, the app’s own buttons save files named as simulated: Download CSV in the Details of adsl.csv saves simulated-adsl.csv, a raw file’s saves simulated-Raw_AE.csv, and Download mapping saves simulated-safety-viz-mapping.json, which chosen again is read as the mapping it is and leaves the study in use; the raw file chosen again is still read as the adverse events raw file; with the pilot study in use the same buttons save adsl.csv and safety-viz-mapping.json (#431)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-STUDY-014"],
-      "issueRefs": [431],
-      "screenshots": []
-    },
-    {
       "test": "APP-TIER-014: at 1,280 pixels the header shows one label reading Exploratory on the tabs’ row; hovering it shows one line, a click opens the disclaimer and the four rungs with the app’s marked, and Escape, a second click or the cross closes it (#273)",
       "suite": "browser",
       "status": "pass",
@@ -1434,22 +1098,6 @@
       "status": "pass",
       "requirementIds": ["APP-TIER-028"],
       "issueRefs": [309],
-      "screenshots": []
-    },
-    {
-      "test": "APP-TIER-029: on the built demo page the app’s status panel says, after its disclaimer, where study.builder’s parts stand: Build a study and the view of a simulated study are study.builder’s, experimental by its own account, and every row it makes is synthetic (#424)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-TIER-029"],
-      "issueRefs": [424],
-      "screenshots": []
-    },
-    {
-      "test": "APP-TIER-030: on the built demo page Build a study and a simulated study’s Overview carry the app’s Experimental label on the corner, each with its one sentence saying why, and its panel opens inside the window; a demo study’s Overview carries none (#427)",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": ["APP-TIER-030"],
-      "issueRefs": [427],
       "screenshots": []
     },
     {
@@ -1661,14 +1309,6 @@
       "screenshots": []
     },
     {
-      "test": "on the built demo page a ready-made simulated study opens from the Studies view with no R, and the Overview tab draws it with study.builder’s study view in sections: Overview, Design, Data, One participant and Reporting, with no RBQM view and no Safety view, since the app has tabs of its own for both; a view is reached through its section; at 1,400 pixels nothing of the overview runs past the page",
-      "suite": "browser",
-      "status": "pass",
-      "requirementIds": [],
-      "issueRefs": [],
-      "screenshots": []
-    },
-    {
       "test": "opens on hover and the top link still points at the gallery index (#71)",
       "suite": "browser",
       "status": "pass",
@@ -1714,6 +1354,14 @@
       "status": "pass",
       "requirementIds": [],
       "issueRefs": [286],
+      "screenshots": []
+    },
+    {
+      "test": "the demo app’s old addresses send a reader on to study.viz: demo/#rbqm opens study.viz at #rbqm, the part after ? and # is kept, the single file’s old address opens study.viz’s single file, and a browser with no script is sent on too; demo/ holds those two pages and nothing else (#437)",
+      "suite": "browser",
+      "status": "pass",
+      "requirementIds": [],
+      "issueRefs": [437],
       "screenshots": []
     },
     {
@@ -4138,46 +3786,6 @@
       "status": "pass",
       "requirementIds": [],
       "issueRefs": [128],
-      "screenshots": []
-    },
-    {
-      "test": "chartLinks APP-PAGE-031: a second library’s charts have test evidence on that library’s own site, wherever the page is, and no guide (#246)",
-      "suite": "unit",
-      "status": "pass",
-      "requirementIds": ["APP-PAGE-031"],
-      "issueRefs": [246],
-      "screenshots": []
-    },
-    {
-      "test": "chartLinks APP-PAGE-031: every address of a safety chart is a page the site build writes: its renderer is available, and its guide is a file in docs/guides/ (#246)",
-      "suite": "unit",
-      "status": "pass",
-      "requirementIds": ["APP-PAGE-031"],
-      "issueRefs": [246],
-      "screenshots": []
-    },
-    {
-      "test": "chartLinks APP-PAGE-031: every chart the app lists has a test evidence address, and a clinical guide address exactly where site/config.json gives the chart a guide (#246)",
-      "suite": "unit",
-      "status": "pass",
-      "requirementIds": ["APP-PAGE-031"],
-      "issueRefs": [246],
-      "screenshots": []
-    },
-    {
-      "test": "chartLinks APP-PAGE-031: the site page hands the app the addresses it was given, in one line of its mount, and none when it was given none (#246)",
-      "suite": "unit",
-      "status": "pass",
-      "requirementIds": ["APP-PAGE-031"],
-      "issueRefs": [246],
-      "screenshots": []
-    },
-    {
-      "test": "chartLinks APP-PAGE-031: with no site beside the page, a safety chart’s addresses are on the published site (#246)",
-      "suite": "unit",
-      "status": "pass",
-      "requirementIds": ["APP-PAGE-031"],
-      "issueRefs": [246],
       "screenshots": []
     },
     {
@@ -6914,78 +6522,6 @@
       "status": "pass",
       "requirementIds": ["APP-LOCAL-004"],
       "issueRefs": [214],
-      "screenshots": []
-    },
-    {
-      "test": "renderDemoAppPage APP-BIO-010: loads each further library’s bundle from beside the page after the app’s, hands it to the app when it mounts, and counts its charts in the description (#182)",
-      "suite": "unit",
-      "status": "pass",
-      "requirementIds": ["APP-BIO-010"],
-      "issueRefs": [182],
-      "screenshots": []
-    },
-    {
-      "test": "renderDemoAppPage APP-FILE-008: tells the app where the single file is, for its download link (#152)",
-      "suite": "unit",
-      "status": "pass",
-      "requirementIds": ["APP-FILE-008"],
-      "issueRefs": [152],
-      "screenshots": []
-    },
-    {
-      "test": "renderDemoAppPage APP-PAGE-014: is a standalone document with its own title and description, not the docs shell (#150)",
-      "suite": "unit",
-      "status": "pass",
-      "requirementIds": ["APP-PAGE-014"],
-      "issueRefs": [150],
-      "screenshots": []
-    },
-    {
-      "test": "renderDemoAppPage APP-PAGE-015: loads the app bundle from beside the page and mounts it on the demo study there (#150)",
-      "suite": "unit",
-      "status": "pass",
-      "requirementIds": ["APP-PAGE-015"],
-      "issueRefs": [150],
-      "screenshots": []
-    },
-    {
-      "test": "renderDemoAppPage APP-PAGE-016: points the app’s links at the docs site, the Domains page and the repository (#150)",
-      "suite": "unit",
-      "status": "pass",
-      "requirementIds": ["APP-PAGE-016"],
-      "issueRefs": [150],
-      "screenshots": []
-    },
-    {
-      "test": "renderDemoAppPage APP-PAGE-017: declares the site’s three type families from files beside the page, loads every one as it opens, and carries the hex mark as its icon (#150, #165)",
-      "suite": "unit",
-      "status": "pass",
-      "requirementIds": ["APP-PAGE-017"],
-      "issueRefs": [],
-      "screenshots": []
-    },
-    {
-      "test": "renderDemoAppPage APP-PAGE-017: every weight the app’s stylesheet sets in a web typeface is one the page declares (#165)",
-      "suite": "unit",
-      "status": "pass",
-      "requirementIds": ["APP-PAGE-017"],
-      "issueRefs": [165],
-      "screenshots": []
-    },
-    {
-      "test": "renderDemoAppPage APP-PAGE-017: the page as the site builds it, with bio.viz’s charts, the RBQM tab, R on request and each chart’s pages, names exactly four other hosts: the repository’s, the two R is downloaded from and, in links alone, the one bio.viz’s site is on (#165, #183, #235, #246)",
-      "suite": "unit",
-      "status": "pass",
-      "requirementIds": ["APP-PAGE-017"],
-      "issueRefs": [],
-      "screenshots": []
-    },
-    {
-      "test": "renderDemoAppPage APP-PAGE-028: the site build copies every font file the page declares, and each family’s licence, beside the app (#165)",
-      "suite": "unit",
-      "status": "pass",
-      "requirementIds": ["APP-PAGE-028"],
-      "issueRefs": [165],
       "screenshots": []
     },
     {
@@ -9746,6 +9282,22 @@
       "status": "pass",
       "requirementIds": ["APP-R-023"],
       "issueRefs": [193],
+      "screenshots": []
+    },
+    {
+      "test": "the pages at demo/ a page at an old address replaces it with study.viz’s, keeping the part after ? and #, and with no script still sends the reader on, names the address as canonical and says in one sentence, with the link, that the demo app now lives at study.viz (#437)",
+      "suite": "unit",
+      "status": "pass",
+      "requirementIds": [],
+      "issueRefs": [437],
+      "screenshots": []
+    },
+    {
+      "test": "the pages at demo/ the site keeps a page at each of the demo app’s two old addresses, and each names the released study.viz: demo/ its home page and the single file its single file (#437)",
+      "suite": "unit",
+      "status": "pass",
+      "requirementIds": [],
+      "issueRefs": [437],
       "screenshots": []
     },
     {

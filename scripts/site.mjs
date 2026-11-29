@@ -28,19 +28,19 @@ import {
   renderArchitecturePage,
   renderDemoPage,
   renderDomainsPage,
+  renderForwardPage,
   renderEvidencePage,
   renderGallery,
   renderGuidePage,
   renderKitPage,
   renderShell,
   validateEvidenceScreenshots,
-  validateSiteLinks
+  validateSiteLinks,
+  DEMO_FORWARDS
 } from './site-lib.mjs';
-import { APP_LIBRARIES, libraryManifest } from './app-libraries.mjs';
 import { tierProblems } from './tiers.mjs';
 import esbuild from 'esbuild';
 import { STATUS_LABEL_STYLES } from '../src/status-label.js';
-import { buildDemoAppDir } from './demo-app.mjs';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // The site is built beside its destination and swapped in at the end, so a
@@ -130,20 +130,17 @@ page(
 // Domains page (#139): the standard domain set and every chart's column needs,
 // rendered from the portfolio manifest — which is also served from the site
 // root, so a URL can quote the same file the bundle exports as `portfolio`.
-// The charts of the libraries the demo app carries (#182) are listed too, from
-// the chart list in each library's vendored bundle.
+// It lists safety.viz's own charts only. bio.viz's charts, which the demo app
+// carried and this page listed until #437, are not listed here any more:
+// bio.viz's own site describes them, and study.viz has no Domains page yet.
 const manifestFile = path.join(rootDir, 'src/data/portfolio.json');
 const ownManifest = JSON.parse(readFileSync(manifestFile, 'utf8'));
-const libraries = APP_LIBRARIES.map((library) => ({
-  ...library,
-  manifest: libraryManifest(library)
-}));
 publishManifest(manifestFile, siteDir);
 mkdirSync(path.join(siteDir, 'domains'), { recursive: true });
 page(
   path.join(siteDir, 'domains/index.html'),
   'Standard domain set · safety.viz',
-  renderDomainsPage({ manifest: ownManifest, config, libraries }),
+  renderDomainsPage({ manifest: ownManifest, config }),
   '../',
   'The standard domain set a study supplies to safety.viz: its tables and their columns, ' +
     'the charts each one feeds, and the column settings every chart needs.'
@@ -286,11 +283,14 @@ for (const renderer of config.renderers.filter((entry) => entry.status === 'avai
   }
 }
 
-// Demo app (#150, #152): a full-page web app at demo/, with its own header, so
-// it is written as a standalone document and not through the docs shell. The
-// directory is built by the recipe `npm run demo` also uses (#214), so the
-// page a reader runs on their own machine is this one.
-await buildDemoAppDir(path.join(siteDir, 'demo'));
+// The demo app's old addresses (#437): the app now lives at study.viz, and
+// demo/ keeps one page for each address it was served at, which sends the
+// reader on there with the part of the address after ? and #. Old links, the
+// R/Pharma talk's among them, open the app where they did.
+mkdirSync(path.join(siteDir, 'demo'), { recursive: true });
+for (const [file, target] of Object.entries(DEMO_FORWARDS)) {
+  writeFileSync(path.join(siteDir, 'demo', file), renderForwardPage(target));
+}
 
 errors.push(...validateSiteLinks(siteDir));
 
