@@ -75,7 +75,7 @@ const state = {
 };
 
 // P1 is measured at Baseline (day 1), Week 4 (day 29), an unscheduled visit
-// numbered 4.1 (day 33) and Week 8 (day 57). P2 enrols at Week 4.
+// numbered 4.1 (day 33) and Week 8 (day 57). P2 enrolls at Week 4.
 const rec = (id, test, value, uln, day, visit, visitnum) => ({
   ID: id,
   TEST: test,
@@ -176,7 +176,7 @@ describe('hep-explorer slider timeline (HEP-XAX-002, HEP-XAX-003)', () => {
       'Week 8'
     ]);
     const frames = buildAnimationFrames(rows(), settings, state, timeline);
-    // Frames sit on visit steps, not days: P1's ALT at steps 0..3, P2 enrols at Week 4.
+    // Frames sit on visit steps, not days: P1's ALT at steps 0..3, P2 enrolls at Week 4.
     expect(byId(frames, 'P1').x.map((entry) => entry.day)).toEqual([0, 1, 2, 3]);
     expect(byId(frames, 'P2').dayRange).toEqual([1, 3]);
     const atUnscheduled = pointsAtDay(frames, 2);

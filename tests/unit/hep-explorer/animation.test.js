@@ -37,9 +37,9 @@ const state = {
   groupBy: 'hep_none'
 };
 
-// Two participants on deliberately different calendars so the enrolment fade
+// Two participants on deliberately different calendars so the enrollment fade
 // and the out-of-range shrink separate: P1 is measured on days 0/30/60, P2
-// only enrols on day 20 and leaves after day 40.
+// only enrolls on day 20 and leaves after day 40.
 const RAW = [
   { ID: 'P1', TEST: 'ALT', VALUE: 40, ULN: 40, DAY: 0 },
   { ID: 'P1', TEST: 'ALT', VALUE: 120, ULN: 40, DAY: 30 },
@@ -98,7 +98,7 @@ describe('hep-explorer animation — position at a day (HEP-ANIM-003)', () => {
     expect(p1.y).toBe(3);
   });
 
-  it('holds a point at its first observation before that participant enrols', () => {
+  it('holds a point at its first observation before that participant enrolls', () => {
     const p2 = byId(pointsAtDay(frames(), 0, state), 'P2');
     expect(p2.x).toBe(0.5);
     expect(p2.enrolled).toBe(false);
@@ -113,7 +113,7 @@ describe('hep-explorer animation — position at a day (HEP-ANIM-003)', () => {
     expect(byId(pointsAtDay(built, 50, state), 'P1').outOfRange).toBe(false);
   });
 
-  it('reports enrolment from the participant’s own first record, not the study range', () => {
+  it('reports enrollment from the participant’s own first record, not the study range', () => {
     const built = frames();
     expect(byId(pointsAtDay(built, 19, state), 'P2').enrolled).toBe(false);
     expect(byId(pointsAtDay(built, 20, state), 'P2').enrolled).toBe(true);

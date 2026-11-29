@@ -67,7 +67,7 @@
       "status": "available",
       "tier": "experimental",
       "tierNote": "Experimental: a new chart, drawn from a 2025 paper; its layout and settings may still change.",
-      "blurb": "For trials that enrol participants with elevated baseline ALT but normal baseline bilirubin, where eDISH's \u00d7ULN quadrants lose their meaning — a floating bar per participant from their own baseline ALT to their maximum on-treatment ALT in absolute U/L, ranked by baseline so the two arms' highest baselines meet at the seam, blue for placebo and bronze for active drug with new-onset jaundice in green, flanked by a box-and-whisker summary per arm (Amirzadegan et al., Drug Safety 2025, Figure 5).",
+      "blurb": "For trials that enroll participants with elevated baseline ALT but normal baseline bilirubin, where eDISH's \u00d7ULN quadrants lose their meaning — a floating bar per participant from their own baseline ALT to their maximum on-treatment ALT in absolute U/L, ranked by baseline so the two arms' highest baselines meet at the seam, blue for placebo and bronze for active drug with new-onset jaundice in green, flanked by a box-and-whisker summary per arm (Amirzadegan et al., Drug Safety 2025, Figure 5).",
       "hero": "HWF-BAR-001-waterfall-default.png",
       "heroAsset": "hep-waterfall-hero.png",
       "matrix": "hep-waterfall.md",
