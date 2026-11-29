@@ -8,7 +8,30 @@ from the section here when the release-candidate PR (dev -> main) merges and is 
 
 # safety.viz v1.14.0 (Upcoming)
 
-_Nothing merged yet._
+**See it move:** the [annotated v1.14.0 demo](https://jwildfire.github.io/obot.roadmap/reports/sv-v1.14.0-demo/) has captures, try-it steps and the detail behind everything below.
+
+The demo app has moved to study.viz, and safety.viz now holds the charts alone. Old links to the demo still work: they forward to study.viz. The chart bundle is byte for byte the one v1.13.0 built, so a page that loads the charts sees no change but the folder name.
+
+## What's new
+
+- **Old links to the demo app open it on study.viz.** An address under `demo/`, such as `demo/#rbqm`, now goes to [study.viz](https://jwildfire.github.io/study.viz/) and keeps the part after `?` and `#`. With scripts turned off it lands on study.viz's first page. The docs site's Demo app link opens study.viz too. [obot.roadmap#441](https://github.com/jwildfire/obot.roadmap/issues/441), [#437](https://github.com/jwildfire/safety.viz/issues/437), PR [#443](https://github.com/jwildfire/safety.viz/pull/443)
+
+## Removed
+
+- **The demo app is removed from safety.viz; it lives on as study.viz.** Open it at <https://jwildfire.github.io/study.viz/>. Its source, its issues and its releases are at <https://github.com/jwildfire/study.viz>, and so are running it on your own machine, its installer and its single file. [obot.roadmap#441](https://github.com/jwildfire/obot.roadmap/issues/441), [#438](https://github.com/jwildfire/safety.viz/issues/438), PR [#444](https://github.com/jwildfire/safety.viz/pull/444)
+- **The app's npm scripts and copied libraries are removed.** `npm run build:app`, `npm run demo`, `npm run demo-path` and the `:check` and `:check-source` scripts of the seven copied libraries are gone, with the copies under `site/vendor/`. A developer's clone holds the charts, their pages and their tests. [#438](https://github.com/jwildfire/safety.viz/issues/438), PR [#444](https://github.com/jwildfire/safety.viz/pull/444)
+
+## Also in this release
+
+- **The required check runs only chart and site tests, in three jobs.** "Build, format, and test" is now static checks and unit tests, browser tests, and the gate; the job that started real R went with the app. It took about 3 minutes on the removal, where it took 6 to 8 before. [#438](https://github.com/jwildfire/safety.viz/issues/438), PR [#444](https://github.com/jwildfire/safety.viz/pull/444)
+- **The Domains page lists safety.viz's 13 charts.** bio.viz's five charts, listed there from the app's copy, are not; a page for them is a follow-up. [#437](https://github.com/jwildfire/safety.viz/issues/437), PR [#443](https://github.com/jwildfire/safety.viz/pull/443), [study.viz#37](https://github.com/jwildfire/study.viz/issues/37)
+- **Before the removal, the docs site's icon and the status-ladder tests moved out of the app's folders.** No page or chart changed. [#436](https://github.com/jwildfire/safety.viz/issues/436), PR [#441](https://github.com/jwildfire/safety.viz/pull/441)
+- **Enroll, enrolls and enrollment are spelled with two L's.** In the hepatic guides, the Hepatic ALT Waterfall's demo page and its gallery card. [#450](https://github.com/jwildfire/safety.viz/issues/450), PR [#451](https://github.com/jwildfire/safety.viz/pull/451)
+- **Known, and not fixed.** A Prototype chart's label still says "Not in the demo app.", because the words are in the chart bundle. The R package gsm.safety still carries bundle 1.12.0, so its weekly check against safety.viz's latest release fails until it copies a newer one. [obot.roadmap#442](https://github.com/jwildfire/obot.roadmap/issues/442)
+
+## Tests and provenance
+
+2,212 unit tests and 328 browser tests pass. The release bundle is `dist/safety.viz-1.14.0/`, the same bytes as `dist/safety.viz-1.13.0/`, which is unchanged from its tag. No chart source under `src/` changed since v1.13.0; only `src/app/` was removed. The v1.13.0 notes were marked released in [#435](https://github.com/jwildfire/safety.viz/issues/435) (PR [#440](https://github.com/jwildfire/safety.viz/pull/440)). Release preparation: [#439](https://github.com/jwildfire/safety.viz/issues/439).
 
 # safety.viz v1.13.0
 
