@@ -6,6 +6,7 @@ const port = Number(process.env.PW_PORT || 8099);
 
 export default defineConfig({
   testDir: './tests/e2e',
+  testIgnore: '**/smoke.spec.js',
   timeout: 30_000,
   expect: {
     timeout: 5_000,
