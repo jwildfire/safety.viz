@@ -112,6 +112,29 @@ test.describe('docs site', () => {
     ).toBeLessThanOrEqual(0);
   });
 
+  test('APP-PAGE-039: the built docs pages serve the same favicon, the hex mark, as a data address: the home page, a chart’s demo and evidence pages and the Domains page (#270)', async ({
+    page
+  }) => {
+    // The unit test holds what the shell renders; this holds what the built
+    // site serves. It was one test with the demo app's page until the app
+    // left (#438), and the docs pages' half is kept here.
+    const icon = () => page.locator('link[rel="icon"]');
+    await page.goto('/_site/index.html');
+    await expect(icon()).toHaveCount(1);
+    const home = await icon().getAttribute('href');
+    expect(home.startsWith('data:image/svg+xml,')).toBe(true);
+    expect(decodeURIComponent(home).match(/<polygon/g)).toHaveLength(7);
+    for (const address of [
+      '/_site/histogram/index.html',
+      '/_site/histogram/evidence.html',
+      '/_site/domains/index.html'
+    ]) {
+      await page.goto(address);
+      await expect(icon()).toHaveCount(1);
+      expect(await icon().getAttribute('href'), address).toBe(home);
+    }
+  });
+
   test('the demo app’s old addresses send a reader on to study.viz: demo/#rbqm opens study.viz at #rbqm, the part after ? and # is kept, the single file’s old address opens study.viz’s single file, and a browser with no script is sent on too; demo/ holds those two pages and nothing else (#437)', async ({
     page,
     browser
