@@ -3,29 +3,6 @@
   "repoUrl": "https://github.com/jwildfire/safety.viz",
   "hubUrl": "https://jwildfire.github.io/obot.roadmap/",
   "matrixBaseUrl": "https://github.com/jwildfire/safety.viz/blob/HEAD/requirements",
-  "appTabs": [
-    {
-      "id": "rbqm",
-      "title": "RBQM",
-      "tier": "experimental",
-      "tierNote": "Experimental: new in 1.10. R runs in the browser, and what the tab shows may still change.",
-      "blurb": "Risk-based quality monitoring in the demo app: gsm's site metrics, run by R in the browser on the loaded study and drawn with gsm.viz."
-    }
-  ],
-  "appParts": [
-    {
-      "id": "build",
-      "title": "Build a study",
-      "tier": "experimental",
-      "tierNote": "Experimental: new in 1.13. study.builder simulates the study in this browser, and what it makes may still change."
-    },
-    {
-      "id": "simulated-study",
-      "title": "The view of a simulated study",
-      "tier": "experimental",
-      "tierNote": "Experimental: new in 1.13. study.builder simulated this study and every row is synthetic; Explore the data shows it in study.builder’s own view, which may still change."
-    }
-  ],
   "renderers": [
     {
       "module": "histogram",
@@ -90,7 +67,7 @@
       "status": "available",
       "tier": "experimental",
       "tierNote": "Experimental: a new chart, drawn from a 2025 paper; its layout and settings may still change.",
-      "blurb": "For trials that enrol participants with elevated baseline ALT but normal baseline bilirubin, where eDISH's \u00d7ULN quadrants lose their meaning — a floating bar per participant from their own baseline ALT to their maximum on-treatment ALT in absolute U/L, ranked by baseline so the two arms' highest baselines meet at the seam, blue for placebo and bronze for active drug with new-onset jaundice in green, flanked by a box-and-whisker summary per arm (Amirzadegan et al., Drug Safety 2025, Figure 5).",
+      "blurb": "For trials that enroll participants with elevated baseline ALT but normal baseline bilirubin, where eDISH's \u00d7ULN quadrants lose their meaning — a floating bar per participant from their own baseline ALT to their maximum on-treatment ALT in absolute U/L, ranked by baseline so the two arms' highest baselines meet at the seam, blue for placebo and bronze for active drug with new-onset jaundice in green, flanked by a box-and-whisker summary per arm (Amirzadegan et al., Drug Safety 2025, Figure 5).",
       "hero": "HWF-BAR-001-waterfall-default.png",
       "heroAsset": "hep-waterfall-hero.png",
       "matrix": "hep-waterfall.md",
