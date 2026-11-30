@@ -85,7 +85,7 @@
       'background:#fdf6ef;color:#4a3a2c;font-size:.9rem;line-height:1.45';
     note.innerHTML =
       '<strong>This demo runs on synthetic data, not a real trial.</strong> ' +
-      'The waterfall serves trials that enrol participants with <em>elevated baseline ALT and ' +
+      'The waterfall serves trials that enroll participants with <em>elevated baseline ALT and ' +
       'normal baseline bilirubin</em>, and the shared demo extract (CDISC Pilot 01, an ' +
       "Alzheimer's study) contains no such population: after the paper's baseline-bilirubin " +
       'exclusion none of its participants reach a baseline ALT of 3×ULN, and it carries two ' +
