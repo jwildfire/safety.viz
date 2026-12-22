@@ -1617,17 +1617,23 @@ export const DEMO_FORWARDS = Object.freeze({
  * cannot lose the query and fragment to it. The canonical link and one
  * sentence with the link say where the page went.
  * @param {string} target The absolute address to send the reader to.
+ * @param {string} [pagePath] The page's own path from the site root, for its
+ *   link-share tags (#459).
  * @returns {string} The complete HTML document.
  */
-export function renderForwardPage(target) {
+export function renderForwardPage(target, pagePath = 'demo/index.html') {
   const href = escapeHtml(target);
   const script = JSON.stringify(target).replace(/</g, '\\u003c');
+  const title = 'The demo app has moved to study.viz';
+  const description = 'The safety.viz demo app now lives at study.viz.';
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The demo app has moved to study.viz</title>
+<meta name="description" content="${escapeHtml(description)}">
+<title>${title}</title>
+${renderShareTags({ title, description, pagePath }).replace(/\n {4}/g, '\n')}
 <link rel="canonical" href="${href}">
 <script>location.replace(${script} + location.search + location.hash);</script>
 <noscript><meta http-equiv="refresh" content="0; url=${href}"></noscript>
@@ -2038,8 +2044,68 @@ export function renderGalleryNav(renderers, root = '') {
   );
 }
 
+// The link-share tags (#459): what a chat or a post shows for a link to a page
+// of the site. Every page carries them, written here once: the shell's pages
+// through {{shareTags}}, the forwarding pages at demo/ through
+// renderForwardPage. The picture is site/share.png, served from the site root
+// and made by scripts/share-image.mjs; its address is always absolute, because
+// a card is drawn by a reader that never loads the page's other files.
+
+/** The site's live address, the root every page's og:url sits under. */
+export const SITE_URL = 'https://jwildfire.github.io/safety.viz/';
+
+/** The link-share picture: its file at the site root, its size and its words. */
+export const SHARE_IMAGE = Object.freeze({
+  file: 'share.png',
+  url: `${SITE_URL}share.png`,
+  width: 1200,
+  height: 630,
+  alt:
+    'The safety.viz mark and name beside a Safety Histogram of albumin results from ' +
+    'the live demo, drawn from public example data.'
+});
+
+/** What a page with no description of its own says when shared. */
+export const SITE_DESCRIPTION =
+  'Interactive clinical-safety graphics on Chart.js, with live demos, ' +
+  'requirement-traced test evidence and generated API references.';
+
+/**
+ * A page's live address from its path in the built site: `index.html` is
+ * written as its folder, so the home page is the site's own address.
+ * @param {string} pagePath The page's path from the site root, with `/`.
+ * @returns {string} The absolute address.
+ */
+export function pageUrl(pagePath = '') {
+  return SITE_URL + pagePath.replace(/^\/+/, '').replace(/(^|\/)index\.html$/, '$1');
+}
+
+/**
+ * The link-share tags for one page (#459): Open Graph and the large-picture
+ * card, with the page's own title, description and address.
+ * @param {{ title: string, description?: string, pagePath?: string }} page
+ * @returns {string} The meta elements, one per line.
+ */
+export function renderShareTags({ title, description = '', pagePath = '' }) {
+  const meta = (attribute, name, content) =>
+    `<meta ${attribute}="${name}" content="${escapeHtml(content)}" />`;
+  return [
+    meta('property', 'og:type', 'website'),
+    meta('property', 'og:site_name', 'safety.viz'),
+    meta('property', 'og:title', title),
+    meta('property', 'og:description', description || SITE_DESCRIPTION),
+    meta('property', 'og:url', pageUrl(pagePath)),
+    meta('property', 'og:image', SHARE_IMAGE.url),
+    meta('property', 'og:image:width', String(SHARE_IMAGE.width)),
+    meta('property', 'og:image:height', String(SHARE_IMAGE.height)),
+    meta('property', 'og:image:alt', SHARE_IMAGE.alt),
+    meta('name', 'twitter:card', 'summary_large_image')
+  ].join('\n    ');
+}
+
 // Shared shell: replaces {{title}}, {{description}}, {{version}}, {{root}},
-// {{galleryNav}}, {{icon}} and {{content}} tokens. {{icon}} is the favicon, the
+// {{galleryNav}}, {{icon}}, {{shareTags}} and {{content}} tokens. {{shareTags}}
+// are the link-share tags for the page at `pagePath` (#459). {{icon}} is the favicon, the
 // hex mark the demo app's page serves too (#270). {{root}} prefixes shell-level links so
 // one shell serves pages at any depth; {{galleryNav}} is built from the passed
 // renderer list (see renderGalleryNav) — empty when none are supplied.
@@ -2050,9 +2116,11 @@ export function renderShell({
   root = '',
   version = '',
   description = '',
-  renderers = []
+  renderers = [],
+  pagePath = ''
 }) {
   return shell
+    .replaceAll('{{shareTags}}', renderShareTags({ title, description, pagePath }))
     .replaceAll('{{title}}', escapeHtml(title))
     .replaceAll('{{description}}', escapeHtml(description))
     .replaceAll('{{version}}', escapeHtml(version))

@@ -8,7 +8,9 @@ from the section here when the release-candidate PR (dev -> main) merges and is 
 
 # safety.viz v1.15.0 (Upcoming)
 
-_Nothing merged yet._
+## What's new
+
+- **A link to the docs site shows a picture when it is pasted into a chat or a post.** Every page of the site now carries the link-share tags, with its own title, description and address, and names one picture, served at <https://jwildfire.github.io/safety.viz/share.png>: the site's mark and name beside a Safety Histogram from the live demo. `npm run share-image` remakes the picture from the built site. [#459](https://github.com/jwildfire/safety.viz/issues/459)
 
 # safety.viz v1.14.0
 

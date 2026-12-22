@@ -135,6 +135,85 @@ test.describe('docs site', () => {
     }
   });
 
+  test('SITE-SHARE-001: the built site serves the link-share picture at its root, the committed PNG of 1200 by 630 pixels, under 1 MB (#459)', async ({
+    page
+  }) => {
+    const built = readFileSync(new URL('../../_site/share.png', import.meta.url));
+    expect(built.equals(readFileSync(new URL('../../site/share.png', import.meta.url)))).toBe(true);
+    expect(built.toString('latin1', 1, 4)).toBe('PNG');
+    expect([built.readUInt32BE(16), built.readUInt32BE(20)]).toEqual([1200, 630]);
+    expect(built.length).toBeLessThan(1024 * 1024);
+    const response = await page.goto('/_site/share.png');
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toBe('image/png');
+  });
+
+  test('SITE-SHARE-002: every page the build writes carries every link-share tag: its own title, description and address, the picture’s absolute https address and the large-picture card (#459)', async ({
+    page
+  }) => {
+    const siteRoot = new URL('../../_site/', import.meta.url);
+    const pages = readdirSync(siteRoot, { recursive: true })
+      .map((file) => String(file).split('\\').join('/'))
+      .filter((file) => file.endsWith('.html'))
+      .sort();
+    // The home page, the About, Architecture, Domains and kit pages, each
+    // available chart's demo, evidence and API pages (and its guide, when it
+    // has one), and the two forwarding pages at demo/.
+    const available = config.renderers.filter((renderer) => renderer.status === 'available');
+    const guides = available.filter((renderer) => renderer.guide).length;
+    expect(pages).toHaveLength(5 + available.length * 3 + guides + 2);
+    const keys = [
+      'description',
+      'og:type',
+      'og:site_name',
+      'og:title',
+      'og:description',
+      'og:url',
+      'og:image',
+      'og:image:width',
+      'og:image:height',
+      'og:image:alt',
+      'twitter:card'
+    ];
+    for (const file of pages) {
+      const html = readFileSync(new URL(file, siteRoot), 'utf8');
+      const head = html.slice(0, html.indexOf('</head>'));
+      const tags = {};
+      for (const [element] of head.matchAll(/<meta\b[^>]*>/g)) {
+        const key = /\b(?:name|property)="([^"]+)"/.exec(element)?.[1];
+        if (key) tags[key] = /\bcontent="([^"]*)"/.exec(element)?.[1];
+      }
+      for (const key of keys) {
+        expect(tags[key], `${file}: ${key}`).toBeTruthy();
+      }
+      expect(tags['og:type'], file).toBe('website');
+      expect(tags['og:site_name'], file).toBe('safety.viz');
+      expect(tags['og:image'], file).toBe('https://jwildfire.github.io/safety.viz/share.png');
+      expect(tags['og:image:width'], file).toBe('1200');
+      expect(tags['og:image:height'], file).toBe('630');
+      expect(tags['twitter:card'], file).toBe('summary_large_image');
+      expect(tags['og:description'], file).toBe(tags.description);
+      const own = `https://jwildfire.github.io/safety.viz/${file.replace(/(^|\/)index\.html$/, '$1')}`;
+      expect(tags['og:url'], file).toBe(own);
+      const title = /<title>([^<]*)<\/title>/.exec(head)?.[1];
+      expect(tags['og:title'], file).toBe(title);
+    }
+    // A browser reads the same tags from a built page.
+    await page.goto('/_site/histogram/index.html');
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      'content',
+      'https://jwildfire.github.io/safety.viz/share.png'
+    );
+    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+      'content',
+      'summary_large_image'
+    );
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+      'content',
+      'https://jwildfire.github.io/safety.viz/histogram/'
+    );
+  });
+
   test('the demo app’s old addresses send a reader on to study.viz: demo/#rbqm opens study.viz at #rbqm, the part after ? and # is kept, the single file’s old address opens study.viz’s single file, and a browser with no script is sent on too; demo/ holds those two pages and nothing else (#437)', async ({
     page,
     browser

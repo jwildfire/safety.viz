@@ -34,6 +34,7 @@ import {
   renderGuidePage,
   renderKitPage,
   renderShell,
+  SHARE_IMAGE,
   validateEvidenceScreenshots,
   validateSiteLinks,
   DEMO_FORWARDS
@@ -66,7 +67,17 @@ const errors = [];
 const page = (file, title, content, root, description = '') =>
   writeFileSync(
     file,
-    renderShell({ shell, title, content, root, version, description, renderers: config.renderers })
+    renderShell({
+      shell,
+      title,
+      content,
+      root,
+      version,
+      description,
+      renderers: config.renderers,
+      // The page's own address, for its link-share tags (#459).
+      pagePath: path.relative(siteDir, file).split(path.sep).join('/')
+    })
   );
 
 rmSync(siteDir, { recursive: true, force: true });
@@ -90,6 +101,10 @@ await esbuild.build({
   format: 'iife',
   outfile: path.join(siteDir, 'status-label.js')
 });
+
+// The link-share picture (#459), served from the site root: every page's
+// og:image names it there. scripts/share-image.mjs makes it.
+copyFileSync(path.join(rootDir, 'site', SHARE_IMAGE.file), path.join(siteDir, SHARE_IMAGE.file));
 
 // Dedicated site assets (gallery hero images etc.), when present.
 const assetsDir = path.join(rootDir, 'site/assets');
@@ -289,7 +304,7 @@ for (const renderer of config.renderers.filter((entry) => entry.status === 'avai
 // R/Pharma talk's among them, open the app where they did.
 mkdirSync(path.join(siteDir, 'demo'), { recursive: true });
 for (const [file, target] of Object.entries(DEMO_FORWARDS)) {
-  writeFileSync(path.join(siteDir, 'demo', file), renderForwardPage(target));
+  writeFileSync(path.join(siteDir, 'demo', file), renderForwardPage(target, `demo/${file}`));
 }
 
 errors.push(...validateSiteLinks(siteDir));
