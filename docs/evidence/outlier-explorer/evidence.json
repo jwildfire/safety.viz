@@ -1,16 +1,13 @@
 {
   "module": "outlier-explorer",
-  "generatedAt": "2026-11-29T14:25:42.126Z",
+  "generatedAt": "2026-12-22T03:01:58.083Z",
   "environment": {
-    "os": "linux 7.0.0-1020-azure",
-    "node": "v22.23.5",
+    "os": "darwin 25.4.0",
+    "node": "v26.13.1",
     "playwright": "1.61.1",
     "chromium": "149.0.7827.55"
   },
-  "run": {
-    "id": "46272711051",
-    "url": "https://github.com/jwildfire/safety.viz/actions/runs/46272711051"
-  },
+  "run": null,
   "records": [
     {
       "test": "a chart link navigates straight to that renderer demo (#71)",
@@ -346,6 +343,22 @@
       "status": "pass",
       "requirementIds": ["PPRF-OE-003"],
       "issueRefs": [99],
+      "screenshots": []
+    },
+    {
+      "test": "SITE-SHARE-001: the built site serves the link-share picture at its root, the committed PNG of 1200 by 630 pixels, under 1 MB (#459)",
+      "suite": "browser",
+      "status": "pass",
+      "requirementIds": ["SITE-SHARE-001"],
+      "issueRefs": [459],
+      "screenshots": []
+    },
+    {
+      "test": "SITE-SHARE-002: every page the build writes carries every link-share tag: its own title, description and address, the picture’s absolute https address and the large-picture card (#459)",
+      "suite": "browser",
+      "status": "pass",
+      "requirementIds": ["SITE-SHARE-002"],
+      "issueRefs": [459],
       "screenshots": []
     },
     {
@@ -5309,6 +5322,30 @@
       "status": "pass",
       "requirementIds": [],
       "issueRefs": [],
+      "screenshots": []
+    },
+    {
+      "test": "the link-share picture and tags SITE-SHARE-001: the committed picture is a PNG of exactly 1200 by 630 pixels, under 1 MB (#459)",
+      "suite": "unit",
+      "status": "pass",
+      "requirementIds": ["SITE-SHARE-001"],
+      "issueRefs": [459],
+      "screenshots": []
+    },
+    {
+      "test": "the link-share picture and tags SITE-SHARE-002: a page of the shell carries every link-share tag, with its own title, description and address, and the picture’s absolute address (#459)",
+      "suite": "unit",
+      "status": "pass",
+      "requirementIds": ["SITE-SHARE-002"],
+      "issueRefs": [459],
+      "screenshots": []
+    },
+    {
+      "test": "the link-share picture and tags SITE-SHARE-002: the forwarding pages at demo/ carry every link-share tag too, with their own address (#459)",
+      "suite": "unit",
+      "status": "pass",
+      "requirementIds": ["SITE-SHARE-002"],
+      "issueRefs": [459],
       "screenshots": []
     },
     {
