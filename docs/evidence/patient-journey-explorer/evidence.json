@@ -1,13 +1,16 @@
 {
   "module": "patient-journey-explorer",
-  "generatedAt": "2026-12-22T03:01:58.083Z",
+  "generatedAt": "2026-12-22T03:12:17.639Z",
   "environment": {
-    "os": "darwin 25.4.0",
-    "node": "v26.13.1",
+    "os": "linux 7.0.0-1020-azure",
+    "node": "v22.23.5",
     "playwright": "1.61.1",
     "chromium": "149.0.7827.55"
   },
-  "run": null,
+  "run": {
+    "id": "50960796344",
+    "url": "https://github.com/jwildfire/safety.viz/actions/runs/50960796344"
+  },
   "records": [
     {
       "test": "a chart link navigates straight to that renderer demo (#71)",
