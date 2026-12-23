@@ -1,6 +1,6 @@
 {
   "name": "safety.viz",
-  "version": "1.14.0",
+  "version": "1.15.0",
   "description": "Consolidated Chart.js charting library for clinical safety graphics.",
   "license": "Apache-2.0",
   "private": true,
@@ -11,6 +11,7 @@
     "build:check-dist": "node scripts/check-dist-drift.mjs",
     "docs:api": "node scripts/api/build-api-data.mjs",
     "site": "node scripts/api/build-api-data.mjs && node scripts/site.mjs",
+    "share-image": "node scripts/share-image.mjs",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "format": "prettier --write .",
