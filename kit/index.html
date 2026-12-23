@@ -5,6 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="The safety.viz kit: the shared sidebar, filters, record listing, participant rail and Chart.js constructor the bundle exports for a second chart library on the same page." />
     <title>Kit API reference · safety.viz</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="safety.viz" />
+    <meta property="og:title" content="Kit API reference · safety.viz" />
+    <meta property="og:description" content="The safety.viz kit: the shared sidebar, filters, record listing, participant rail and Chart.js constructor the bundle exports for a second chart library on the same page." />
+    <meta property="og:url" content="https://jwildfire.github.io/safety.viz/kit/" />
+    <meta property="og:image" content="https://jwildfire.github.io/safety.viz/share.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The safety.viz mark and name beside a Safety Histogram of albumin results from the live demo, drawn from public example data." />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20aria-hidden%3D%22true%22%20focusable%3D%22false%22%3E%3Cpolygon%20points%3D%2250.0%2C33.3%2064.4%2C41.7%2064.4%2C58.3%2050.0%2C66.7%2035.6%2C58.3%2035.6%2C41.7%22%20fill%3D%22%231f2328%22%2F%3E%3Cpolygon%20points%3D%2282.1%2C33.3%2096.5%2C41.7%2096.5%2C58.3%2082.1%2C66.7%2067.6%2C58.3%2067.6%2C41.7%22%20fill%3D%22%23d87972%22%2F%3E%3Cpolygon%20points%3D%2266.0%2C61.1%2080.5%2C69.4%2080.5%2C86.1%2066.0%2C94.4%2051.6%2C86.1%2051.6%2C69.4%22%20fill%3D%22%23c78a3b%22%2F%3E%3Cpolygon%20points%3D%2234.0%2C61.1%2048.4%2C69.4%2048.4%2C86.1%2034.0%2C94.4%2019.5%2C86.1%2019.5%2C69.4%22%20fill%3D%22%2377a95b%22%2F%3E%3Cpolygon%20points%3D%2217.9%2C33.3%2032.4%2C41.7%2032.4%2C58.3%2017.9%2C66.7%203.5%2C58.3%203.5%2C41.7%22%20fill%3D%22%2300afa9%22%2F%3E%3Cpolygon%20points%3D%2234.0%2C5.6%2048.4%2C13.9%2048.4%2C30.6%2034.0%2C38.9%2019.5%2C30.6%2019.5%2C13.9%22%20fill%3D%22%23519fdd%22%2F%3E%3Cpolygon%20points%3D%2266.0%2C5.6%2080.5%2C13.9%2080.5%2C30.6%2066.0%2C38.9%2051.6%2C30.6%2051.6%2C13.9%22%20fill%3D%22%23988bdd%22%2F%3E%3C%2Fsvg%3E" />
     <link rel="stylesheet" href="../site.css" />
     <script src="../status-label.js" defer></script>
@@ -13,7 +23,7 @@
     <header class="site-header">
       <a class="site-name" href="../index.html">
         safety.viz
-        <span class="site-version">v1.14.0</span>
+        <span class="site-version">v1.15.0</span>
       </a>
       <nav class="site-nav" aria-label="Primary">
         <a class="nav-app" href="https://jwildfire.github.io/study.viz/">Demo app</a>
@@ -48,15 +58,15 @@
 <div class="api-layout"><nav class="api-toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#overview">Overview</a></li><li><a href="#loading">Loading it</a></li><li><a href="#contract">What is promised</a></li><li><a href="#members">Members</a><ul><li><a href="#chart">Chart.js</a></li><li><a href="#shell">Shell and controls</a></li><li><a href="#filters">Filters</a></li><li><a href="#axis-limits">Axis limits</a></li><li><a href="#listing">Record listing</a></li><li><a href="#participant-rail">Participant rail</a></li><li><a href="#box-drawing">Box drawing</a></li><li><a href="#measure-list">Measure list</a></li><li><a href="#kaplan-meier">Kaplan–Meier estimator</a></li><li><a href="#src-x-axis-js">src/x-axis.js</a></li></ul></li><li><a href="#not-in-the-kit">Not in the kit</a></li></ul></nav><div class="api-body"><section id="overview"><h2>Overview</h2><p>The shared parts every safety.viz chart is built from, exported so a second chart library on the same page builds from them instead of copying them. Each member is the same function the charts themselves call. The object is flat and frozen.</p></section>
 <h2 id="loading">Loading it beside another library</h2>
 <p>The kit is part of the safety.viz bundle, so there is nothing else to load. Put safety.viz first, then the library that builds on it:</p>
-<pre><code>&lt;script src=&quot;dist/safety.viz-1.14.0/safety.viz.js&quot;&gt;&lt;/script&gt;
+<pre><code>&lt;script src=&quot;dist/safety.viz-1.15.0/safety.viz.js&quot;&gt;&lt;/script&gt;
 &lt;script src=&quot;your-library.js&quot;&gt;&lt;/script&gt;
 &lt;script&gt;
   const { renderShell, renderFilterControl, Chart } = SafetyViz.kit;
 &lt;/script&gt;</code></pre>
 <p>Or, from the ES module bundle:</p>
-<pre><code>import { kit } from &#39;./dist/safety.viz-1.14.0/safety.viz.esm.js&#39;;
+<pre><code>import { kit } from &#39;./dist/safety.viz-1.15.0/safety.viz.esm.js&#39;;
 const { renderShell, renderFilterControl, Chart } = kit;</code></pre>
-<ul><li>One file is needed: <code>dist/safety.viz-1.14.0/safety.viz.js</code> for a script tag, or <code>safety.viz.esm.js</code> from the same folder for an import. The <code>.map</code> file beside each is its source map and is optional.</li><li>Use one bundle on a page, not both. The script-tag bundle and the ES module bundle are separate copies, each with its own Chart.js.</li><li>Take everything from that one copy. A library that brings its own Chart.js, or its own copy of these functions, draws charts and controls that drift from safety.viz&#39;s.</li><li><code>kit.Chart</code> is Chart.js 4.5.1 with what the charts registered on it: the <code>bar</code>, <code>line</code>, <code>scatter</code> controllers, the <code>bar</code>, <code>line</code>, <code>point</code> elements, the <code>category</code>, <code>linear</code>, <code>logarithmic</code> scales, and the <code>legend</code>, <code>title</code>, <code>tooltip</code> plugins. A chart of one of those types needs nothing more; anything else is registered on the same constructor with <code>kit.Chart.register()</code>.</li><li>A working page built this way is the fixture the browser tests drive, <a href="https://github.com/jwildfire/safety.viz/blob/HEAD/tests/e2e/fixtures/kit.html">tests/e2e/fixtures/kit.html</a>: a sidebar, a filter, a bar chart, a record listing and the participant rail, from the kit alone.</li></ul>
+<ul><li>One file is needed: <code>dist/safety.viz-1.15.0/safety.viz.js</code> for a script tag, or <code>safety.viz.esm.js</code> from the same folder for an import. The <code>.map</code> file beside each is its source map and is optional.</li><li>Use one bundle on a page, not both. The script-tag bundle and the ES module bundle are separate copies, each with its own Chart.js.</li><li>Take everything from that one copy. A library that brings its own Chart.js, or its own copy of these functions, draws charts and controls that drift from safety.viz&#39;s.</li><li><code>kit.Chart</code> is Chart.js 4.5.1 with what the charts registered on it: the <code>bar</code>, <code>line</code>, <code>scatter</code> controllers, the <code>bar</code>, <code>line</code>, <code>point</code> elements, the <code>category</code>, <code>linear</code>, <code>logarithmic</code> scales, and the <code>legend</code>, <code>title</code>, <code>tooltip</code> plugins. A chart of one of those types needs nothing more; anything else is registered on the same constructor with <code>kit.Chart.register()</code>.</li><li>A working page built this way is the fixture the browser tests drive, <a href="https://github.com/jwildfire/safety.viz/blob/HEAD/tests/e2e/fixtures/kit.html">tests/e2e/fixtures/kit.html</a>: a sidebar, a filter, a bar chart, a record listing and the participant rail, from the kit alone.</li></ul>
 <h2 id="contract">What is promised</h2>
 <ul><li>The kit is public surface from v1.9.0: a change to any member, whether its name, its signature, what it returns or the elements and class names it produces, is a breaking change, and the release notes say so.</li><li>Every member is the function the charts in the bundle call, not a copy or a wrapper, so a page built from the kit behaves as the charts do. Unit tests hold each member to its module&#39;s export, and browser tests build a page from the committed bundle and the kit alone.</li><li>The kit is flat and frozen: members sit directly on it under the names below, and a library on the page cannot replace, add or remove one.</li><li>Adding a member is not a breaking change.</li><li><code>kmEstimate</code> follows the Time-to-Event Explorer&#39;s Experimental status, which holds until an external clinical review confirms its Kaplan–Meier implementation (<a href="https://github.com/jwildfire/obot.roadmap/issues/182">obot.roadmap#182</a>): its estimates, intervals and at-risk counts may change after that review without counting as a breaking change. Its name and its arguments are kept.</li><li>The other 42 members are public surface in full.</li></ul>
 <h2 id="members">Members</h2>
@@ -76,7 +86,7 @@ const { renderShell, renderFilterControl, Chart } = kit;</code></pre>
 </div></main>
     <footer class="site-footer">
       <p>
-        safety.viz v1.14.0 — clinical safety graphics on one modern charting stack, migrated
+        safety.viz v1.15.0 — clinical safety graphics on one modern charting stack, migrated
         from the <a href="https://github.com/SafetyGraphics">safetyGraphics</a> ecosystem originally
         built by <a href="https://github.com/RhoInc">Rho, Inc.</a> (<a href="../about.html"
           >credits</a
