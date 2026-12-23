@@ -18,7 +18,7 @@ A link to the docs site now shows a picture when it is pasted into a chat or a p
 
 ## Tests and provenance
 
-2,215 unit tests pass. The browser suite defines 331 tests; they run on GitHub's runner for the release pull request. The release bundle is `dist/safety.viz-1.15.0/`, the same bytes as `dist/safety.viz-1.14.0/`, which is unchanged from its tag. No chart source under `src/` changed since v1.14.0. Release preparation: [#461](https://github.com/jwildfire/safety.viz/issues/461).
+2,215 unit tests and 331 browser tests pass. The release bundle is `dist/safety.viz-1.15.0/`, the same bytes as `dist/safety.viz-1.14.0/`, which is unchanged from its tag. No chart source under `src/` changed since v1.14.0. Release preparation: [#461](https://github.com/jwildfire/safety.viz/issues/461).
 
 # safety.viz v1.14.0
 
