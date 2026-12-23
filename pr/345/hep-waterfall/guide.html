@@ -5,6 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="When to reach for the ALT waterfall instead of eDISH, how to read the baseline trace and the bar directions, and why the axis is absolute U/L." />
     <title>Hepatic ALT Waterfall clinical guide · safety.viz</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="safety.viz" />
+    <meta property="og:title" content="Hepatic ALT Waterfall clinical guide · safety.viz" />
+    <meta property="og:description" content="When to reach for the ALT waterfall instead of eDISH, how to read the baseline trace and the bar directions, and why the axis is absolute U/L." />
+    <meta property="og:url" content="https://jwildfire.github.io/safety.viz/hep-waterfall/guide.html" />
+    <meta property="og:image" content="https://jwildfire.github.io/safety.viz/share.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The safety.viz mark and name beside a Safety Histogram of albumin results from the live demo, drawn from public example data." />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20aria-hidden%3D%22true%22%20focusable%3D%22false%22%3E%3Cpolygon%20points%3D%2250.0%2C33.3%2064.4%2C41.7%2064.4%2C58.3%2050.0%2C66.7%2035.6%2C58.3%2035.6%2C41.7%22%20fill%3D%22%231f2328%22%2F%3E%3Cpolygon%20points%3D%2282.1%2C33.3%2096.5%2C41.7%2096.5%2C58.3%2082.1%2C66.7%2067.6%2C58.3%2067.6%2C41.7%22%20fill%3D%22%23d87972%22%2F%3E%3Cpolygon%20points%3D%2266.0%2C61.1%2080.5%2C69.4%2080.5%2C86.1%2066.0%2C94.4%2051.6%2C86.1%2051.6%2C69.4%22%20fill%3D%22%23c78a3b%22%2F%3E%3Cpolygon%20points%3D%2234.0%2C61.1%2048.4%2C69.4%2048.4%2C86.1%2034.0%2C94.4%2019.5%2C86.1%2019.5%2C69.4%22%20fill%3D%22%2377a95b%22%2F%3E%3Cpolygon%20points%3D%2217.9%2C33.3%2032.4%2C41.7%2032.4%2C58.3%2017.9%2C66.7%203.5%2C58.3%203.5%2C41.7%22%20fill%3D%22%2300afa9%22%2F%3E%3Cpolygon%20points%3D%2234.0%2C5.6%2048.4%2C13.9%2048.4%2C30.6%2034.0%2C38.9%2019.5%2C30.6%2019.5%2C13.9%22%20fill%3D%22%23519fdd%22%2F%3E%3Cpolygon%20points%3D%2266.0%2C5.6%2080.5%2C13.9%2080.5%2C30.6%2066.0%2C38.9%2051.6%2C30.6%2051.6%2C13.9%22%20fill%3D%22%23988bdd%22%2F%3E%3C%2Fsvg%3E" />
     <link rel="stylesheet" href="../site.css" />
     <script src="../status-label.js" defer></script>
@@ -13,10 +23,10 @@
     <header class="site-header">
       <a class="site-name" href="../index.html">
         safety.viz
-        <span class="site-version">v1.11.2</span>
+        <span class="site-version">v1.15.0</span>
       </a>
       <nav class="site-nav" aria-label="Primary">
-        <a class="nav-app" href="../demo/index.html">Demo app</a>
+        <a class="nav-app" href="https://jwildfire.github.io/study.viz/">Demo app</a>
         <div class="nav-group"><a href="../index.html">Gallery</a><button type="button" class="nav-disclosure" aria-expanded="false" aria-controls="gallery-menu" aria-label="Show charts"><span class="nav-caret" aria-hidden="true"></span></button><ul id="gallery-menu" class="nav-menu"><li><a href="../histogram/index.html">Safety Histogram</a></li><li><a href="../outlier-explorer/index.html">Safety Outlier Explorer</a></li><li><a href="../results-over-time/index.html">Safety Results Over Time</a></li><li><a href="../shift-plot/index.html">Safety Shift Plot</a></li><li><a href="../delta-delta/index.html">Safety Delta-Delta</a></li><li><a href="../hep-explorer/index.html">Hepatic Safety Explorer</a></li><li><a href="../hep-waterfall/index.html">Hepatic ALT Waterfall</a></li><li><a href="../participant-profile/index.html">Participant Profile</a></li><li><a href="../nep-explorer/index.html">Nephrotoxicity Explorer</a></li><li><a href="../time-to-event/index.html">Time-to-Event Explorer</a></li><li><a href="../ae-explorer/index.html">Adverse Event Explorer</a></li><li><a href="../ae-timelines/index.html">Adverse Event Timelines</a></li><li><a href="../qt-explorer/index.html">QT Safety Explorer</a></li><li><a href="../patient-journey-explorer/index.html">Patient Journey Explorer</a></li></ul></div>
         <a href="../domains/index.html">Domains</a>
         <a href="../architecture.html">Architecture</a>
@@ -47,7 +57,7 @@
 <p class="guide-caution"><strong>Exploratory review aid, not a validated diagnostic tool.</strong> Bars flag participants for review, they do not diagnose drug-induced liver injury; and the maximum on-treatment value can hide a rise that follows a larger decline.</p>
 <div class="guide-layout"><nav class="guide-toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#when-to-use-this-chart-and-when-not-to">When to use this chart — and when not to</a></li><li><a href="#how-to-read-it">How to read it</a><ul><li><a href="#the-black-line-is-everyone-s-baseline">The black line is everyone&#39;s baseline</a></li><li><a href="#the-bars-are-what-happened-on-treatment">The bars are what happened on treatment</a></li><li><a href="#the-bars-colours">The bars&#39; colours</a></li><li><a href="#why-the-axis-is-absolute-u-l-not-uln-or-baseline">Why the axis is absolute U/L, not ×ULN or ×baseline</a></li><li><a href="#the-flanking-summary-panels">The flanking summary panels</a></li></ul></li><li><a href="#working-the-chart">Working the chart</a></li><li><a href="#what-this-chart-cannot-tell-you">What this chart cannot tell you</a></li><li><a href="#about-the-demo-data-on-this-page">About the demo data on this page</a></li></ul></nav><div class="guide-body"><p>&gt; <strong>Experimental.</strong> This chart ships while it is still being worked on. It is fully tested and documented, but its settings and behaviour may change — pin a version if you depend on the exact API.</p>
 <h2 id="when-to-use-this-chart-and-when-not-to">When to use this chart — and when not to</h2>
-<p>The Hepatic ALT Waterfall is an interactive version of the <strong>modified waterfall plot</strong> published as Figure 5 of Amirzadegan et al., &quot;Emerging Tools to Support DILI Assessment in Clinical Trials with Abnormal Baseline Serum Liver Tests or Pre-existing Liver Diseases&quot; (_Drug Safety_ 2025;48(5):443–453). It exists for one specific problem: <strong>a trial that deliberately enrols participants whose liver tests are already abnormal at baseline.</strong></p>
+<p>The Hepatic ALT Waterfall is an interactive version of the <strong>modified waterfall plot</strong> published as Figure 5 of Amirzadegan et al., &quot;Emerging Tools to Support DILI Assessment in Clinical Trials with Abnormal Baseline Serum Liver Tests or Pre-existing Liver Diseases&quot; (_Drug Safety_ 2025;48(5):443–453). It exists for one specific problem: <strong>a trial that deliberately enrolls participants whose liver tests are already abnormal at baseline.</strong></p>
 <p>The classic eDISH plot places each participant at their peak ALT and peak total bilirubin, both expressed as multiples of the laboratory&#39;s upper limit of normal (×ULN). That works when everybody starts near normal, because then a peak of 4×ULN means the same thing for every participant. It stops working when baselines are abnormal. A participant who enters the study at 3×ULN and never moves lands in the same quadrant as one who climbed from 0.6×ULN to 3×ULN — the first has no drug effect at all, the second has a fivefold rise. In an abnormal-baseline population the eDISH quadrants fill up with participants who were already there on day one, and the drug signal is buried inside them.</p>
 <p>The paper&#39;s Table 1 answers this by assigning different graphics to different baseline profiles. This chart is the one assigned to:</p>
 <p>&gt; <strong>elevated baseline ALT, with normal baseline bilirubin.</strong></p>
@@ -83,7 +93,7 @@
 <p>The demo therefore runs on <code>adbds-abnbl.csv</code>, a fully synthetic 80-participant cohort (identifiers prefixed <code>ABL-</code>, site <code>Hepatology ABN-BL Unit (synthetic)</code>) generated deterministically for this figure and documented in <a href="https://github.com/jwildfire/safety.viz/blob/dev/docs/DATA_SOURCES.md">DATA_SOURCES.md</a>. It is not derived from any real subject, and its numbers carry no clinical meaning whatsoever. Read the shapes, the controls and the notes; do not read the values.</p></div></div></main>
     <footer class="site-footer">
       <p>
-        safety.viz v1.11.2 — clinical safety graphics on one modern charting stack, migrated
+        safety.viz v1.15.0 — clinical safety graphics on one modern charting stack, migrated
         from the <a href="https://github.com/SafetyGraphics">safetyGraphics</a> ecosystem originally
         built by <a href="https://github.com/RhoInc">Rho, Inc.</a> (<a href="../about.html"
           >credits</a

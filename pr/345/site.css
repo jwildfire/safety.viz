@@ -277,8 +277,9 @@ a.site-version:hover {
 }
 
 /* The Demo app link (#172) is set apart from its neighbours: it is the one
-   entry that leaves the docs pages for a page of its own. A bordered pill, with
-   an arrow drawn as decoration so the link's text stays "Demo app". */
+   entry that leaves the docs pages for a page of its own, the demo app on
+   study.viz's site since #437. A bordered pill, with an arrow drawn as
+   decoration so the link's text stays "Demo app". */
 .site-nav a.nav-app {
   display: inline-flex;
   align-items: center;
