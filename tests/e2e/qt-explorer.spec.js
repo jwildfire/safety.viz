@@ -429,16 +429,16 @@ test.describe('safety.viz qt-explorer module at a 390-pixel viewport', () => {
     await captureEvidence(page, 'QT-CT-009', 'table-scrolls-in-its-box');
   });
 
-  // The two pages the defect was seen on are build products, so the site is
-  // built here: the docs demo page, and the demo app on the pilot study.
+  // The pages the defect was seen on are build products, so the site is built
+  // here. It was seen on the docs demo page and in the demo app, which the site
+  // no longer builds: the app is on study.viz's site (#437).
   test.describe('on the built pages', () => {
     test.beforeAll(() => {
       execSync('npm run site', { stdio: 'inherit', cwd: new URL('../..', import.meta.url) });
     });
 
     for (const [name, url, ready] of [
-      ['on the docs demo page', '/_site/qt-explorer/index.html', null],
-      ['in the demo app', '/_site/demo/index.html#qt-explorer', 'window.__safetyVizApp.ready']
+      ['on the docs demo page', '/_site/qt-explorer/index.html', null]
     ]) {
       test(`QT-CT-009: ${name} at a 390-pixel viewport the page is as wide as the viewport and the table scrolls inside its own box to its last column (#284)`, async ({
         page

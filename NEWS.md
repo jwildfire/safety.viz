@@ -6,11 +6,128 @@ functionality-first account of what a user can now do. The GitHub release publis
 from the section here when the release-candidate PR (dev -> main) merges and is tagged.
 -->
 
-# safety.viz v1.12.0 (Upcoming)
+# safety.viz v1.16.0 (Upcoming)
 
 ## What's new
 
 - **Hep Explorer screens for cholestatic injury (eDISH-AP).** A Screen control switches the scatter, the migration Sankey and the composite plot from ALT to ALP against bilirubin, the pair FDA's liver-injury reviewers read side by side, and names the quadrants for cholestatic injury. ALP's default reference line moves from 1×ULN to 2×ULN. The cut lines await clinical review. [obot.roadmap#421](https://github.com/jwildfire/obot.roadmap/issues/421), [#344](https://github.com/jwildfire/safety.viz/issues/344), PR [#345](https://github.com/jwildfire/safety.viz/pull/345)
+
+# safety.viz v1.15.0
+
+**See it move:** the [annotated v1.15.0 demo](https://jwildfire.github.io/obot.roadmap/reports/sv-v1.15.0-demo/) has captures, try-it steps and the detail behind everything below.
+
+A link to the docs site now shows a picture when it is pasted into a chat or a post. No chart, setting or number changed. The chart bundle is byte for byte the one v1.14.0 built, so a page that loads the charts sees no change but the folder name.
+
+## What's new
+
+- **A link to the docs site shows a picture when it is pasted into a chat or a post.** Every page of the site now carries the link-share tags, with its own title, description and address, and names one picture, served at <https://jwildfire.github.io/safety.viz/share.png>: the site's mark and name beside a Safety Histogram from the live demo. `npm run share-image` remakes the picture from the built site. [#459](https://github.com/jwildfire/safety.viz/issues/459)
+
+## Tests and provenance
+
+2,215 unit tests and 331 browser tests pass. The release bundle is `dist/safety.viz-1.15.0/`, the same bytes as `dist/safety.viz-1.14.0/`, which is unchanged from its tag. No chart source under `src/` changed since v1.14.0. Release preparation: [#461](https://github.com/jwildfire/safety.viz/issues/461).
+
+# safety.viz v1.14.0
+
+**See it move:** the [annotated v1.14.0 demo](https://jwildfire.github.io/obot.roadmap/reports/sv-v1.14.0-demo/) has captures, try-it steps and the detail behind everything below.
+
+The demo app has moved to study.viz, and safety.viz now holds the charts alone. Old links to the demo's two pages still work: they forward to study.viz. The chart bundle is byte for byte the one v1.13.0 built, so a page that loads the charts sees no change but the folder name.
+
+## What's new
+
+- **Old links to the demo app open it on study.viz.** The demo's two addresses, `demo/` and `demo/safety.viz-app.html`, now go to [study.viz](https://jwildfire.github.io/study.viz/) and keep the part after `?` and `#`, so `demo/#rbqm` still opens the RBQM tab. With scripts turned off that part is dropped. The docs site's Demo app link opens study.viz too. [obot.roadmap#441](https://github.com/jwildfire/obot.roadmap/issues/441), [#437](https://github.com/jwildfire/safety.viz/issues/437), PR [#443](https://github.com/jwildfire/safety.viz/pull/443)
+
+## Removed
+
+- **The demo app is removed from safety.viz; it lives on as study.viz.** Open it at <https://jwildfire.github.io/study.viz/>. Its source, its issues and its releases are at <https://github.com/jwildfire/study.viz>, and so are running it on your own machine, its installer and its single file. [obot.roadmap#441](https://github.com/jwildfire/obot.roadmap/issues/441), [#438](https://github.com/jwildfire/safety.viz/issues/438), PR [#444](https://github.com/jwildfire/safety.viz/pull/444)
+- **The files the app was served with are no longer on the site.** Everything under `demo/` but its two pages goes: the app's script, its data files (the five ADaM files, the RBQM study and the renamed examples), its fonts, the R packages, and its copies of bio.viz, gsm.viz and study.builder. A page that loaded one of them from safety.viz's site needs another source. [#437](https://github.com/jwildfire/safety.viz/issues/437), PR [#443](https://github.com/jwildfire/safety.viz/pull/443)
+- **The app's npm scripts and copied libraries are removed.** `npm run build:app`, `npm run demo`, `npm run demo-path` and the `:check` and `:check-source` scripts of the seven copied libraries are gone, with the copies under `site/vendor/`. A developer's clone holds the charts, their pages and their tests. [#438](https://github.com/jwildfire/safety.viz/issues/438), PR [#444](https://github.com/jwildfire/safety.viz/pull/444)
+
+## Also in this release
+
+- **The required check runs only chart and site tests, in three jobs.** "Build, format, and test" is now static checks and unit tests, browser tests, and the gate; the job that started real R went with the app. It took about 3 minutes on the removal, where it took 6 to 8 before. [#438](https://github.com/jwildfire/safety.viz/issues/438), PR [#444](https://github.com/jwildfire/safety.viz/pull/444)
+- **The Domains page lists 13 charts, all safety.viz's.** bio.viz's five, listed there from the app's copy, are not; a page for them is a follow-up. The Patient Journey Explorer, a Prototype, was never listed. [#437](https://github.com/jwildfire/safety.viz/issues/437), PR [#443](https://github.com/jwildfire/safety.viz/pull/443), [study.viz#37](https://github.com/jwildfire/study.viz/issues/37)
+- **Before the removal, the docs site's icon and the status-ladder tests moved out of the app's folders.** No page or chart changed. [#436](https://github.com/jwildfire/safety.viz/issues/436), PR [#441](https://github.com/jwildfire/safety.viz/pull/441)
+- **Enroll, enrolls and enrollment are spelled with two L's.** In the hepatic guides, the Hepatic ALT Waterfall's demo page and its gallery card. [#450](https://github.com/jwildfire/safety.viz/issues/450), PR [#451](https://github.com/jwildfire/safety.viz/pull/451)
+- **Known, and not fixed.** Each chart's status legend still says of a Prototype "Not in the demo app."; the words are in the bundle. The R package gsm.safety carries bundle 1.12.0, so its weekly check fails until it copies a newer one. Every docs page asks Google Fonts for its typefaces, and the site does not say so. [obot.roadmap#442](https://github.com/jwildfire/obot.roadmap/issues/442), [gsm.safety#164](https://github.com/jwildfire/gsm.safety/issues/164), [#454](https://github.com/jwildfire/safety.viz/issues/454)
+
+## Tests and provenance
+
+2,212 unit tests and 329 browser tests pass. The release bundle is `dist/safety.viz-1.14.0/`, the same bytes as `dist/safety.viz-1.13.0/`, which is unchanged from its tag. No chart source under `src/` changed since v1.13.0; only `src/app/` was removed. The v1.13.0 notes were marked released in [#435](https://github.com/jwildfire/safety.viz/issues/435) (PR [#440](https://github.com/jwildfire/safety.viz/pull/440)). Release preparation: [#439](https://github.com/jwildfire/safety.viz/issues/439).
+
+# safety.viz v1.13.0
+
+**See it move:** the [annotated v1.13.0 demo](https://jwildfire.github.io/obot.roadmap/reports/sv-v1.13.0-demo/) has captures, try-it steps and the detail behind everything below.
+
+The demo app names the study in use, lists the studies you have, and builds simulated ones with study.builder. The chart bundle changes only the expanded participant profile's layout: no chart's settings, data or numbers change. Every row of a simulated study is synthetic.
+
+## What's new
+
+- **The demo app names the study in use, and lists the ones you have.** The header's chip, and a Studies page, list the demo studies, your files while loaded, and study.builder's ready-made and saved studies. Choosing one keeps your tab and replaces the study before it. A ready-made study opens with no R, and a failed open says so under the chip. PR [#395](https://github.com/jwildfire/safety.viz/pull/395), [#405](https://github.com/jwildfire/safety.viz/issues/405), [#407](https://github.com/jwildfire/safety.viz/issues/407)
+- **The Overview tab, which was the Data tab, opens on the loaded study, looked through.** study.viewer, from study.builder, shows a demo study or your files: tables in a rail, rows to filter and sort, a profile of every column, one participant across every table. Its second face, Files, keeps each file, the file picker and Reset. PR [#395](https://github.com/jwildfire/safety.viz/pull/395), [#405](https://github.com/jwildfire/safety.viz/issues/405)
+- **Columns are mapped where they are listed.** The viewer's Columns view lists unset ones first; setting one sets the app's mapping. PR [#395](https://github.com/jwildfire/safety.viz/pull/395)
+- **The demo app builds a simulated study.** Build a study opens [study.builder](https://github.com/jwildfire/study.builder) v0.5.2: describe a trial, or open a CDISC USDM study definition and change its schedule, and a modified copy of gsm.datasim simulates it in the browser, with the R the RBQM tab uses. Load into the demo hands it to the charts and the RBQM tab, and the browser keeps it. PR [#395](https://github.com/jwildfire/safety.viz/pull/395), [#397](https://github.com/jwildfire/safety.viz/issues/397), [#423](https://github.com/jwildfire/safety.viz/issues/423), [#428](https://github.com/jwildfire/safety.viz/issues/428)
+- **A simulated study is shown in sections, at the snapshot you choose.** Its Overview tab is study.builder's study view: Overview; Design, when the study followed a protocol; Data, by layer; One participant; Reporting. It and Build a study are labelled Experimental. The chip marks the study Simulated and, where it kept monthly snapshots, says which one the charts and the RBQM tab use. [#397](https://github.com/jwildfire/safety.viz/issues/397), [#406](https://github.com/jwildfire/safety.viz/issues/406), PR [#419](https://github.com/jwildfire/safety.viz/pull/419), [#427](https://github.com/jwildfire/safety.viz/issues/427)
+- **Every loaded file shows what it holds.** Its card on the Files face has a folded Details section. PR [#395](https://github.com/jwildfire/safety.viz/pull/395)
+
+## Also in this release
+
+- **A library can bring a way to load data.** Its `source` is offered on the Files face; Build a study is the first. `portfolio: true` and `viewer` give a page the chip and the viewer. PR [#395](https://github.com/jwildfire/safety.viz/pull/395)
+- **The expanded participant profile draws its chart beside its controls.** In v1.12.0 it was pushed below them and over the table. PR [#395](https://github.com/jwildfire/safety.viz/pull/395)
+- **The demo's header keeps one row at 1,280 pixels.** The chip cuts a long study name with an ellipsis (two demo studies' at 1,280 pixels), and from 1,200 to 1,439 pixels "Demo app" is not drawn. [#416](https://github.com/jwildfire/safety.viz/issues/416), PR [#419](https://github.com/jwildfire/safety.viz/pull/419)
+- **The charts' JavaScript statistics are unchanged; a ruling on each is open.** They are the Adverse Event Explorer's 95% interval and significance mark, the QT Explorer's interval and threshold flag, the Time-to-Event Explorer's Kaplan-Meier band, and Delta-Delta's fitted line and R squared. The builder's "Chance of seeing it", a power figure, is study.builder's design arithmetic in JavaScript. [#259](https://github.com/jwildfire/safety.viz/issues/259)
+- **Known, and not fixed.** The Patient Journey Explorer's Collapse button does not close its panel. After the builder starts R, the RBQM tab still says R must be downloaded, and the reverse. A reload reopens the pilot study. study.builder's own faults include downloads not marked simulated. [#410](https://github.com/jwildfire/safety.viz/issues/410), [study.viz#19](https://github.com/jwildfire/study.viz/issues/19), [study.viz#20](https://github.com/jwildfire/study.viz/issues/20), [study.builder#1](https://github.com/jwildfire/study.builder/issues/1)
+
+## Tests and provenance
+
+2,745 unit tests and 502 browser tests pass; `npm run demo-path` chooses its study through the study chip ([#396](https://github.com/jwildfire/safety.viz/issues/396)). The release bundle is `dist/safety.viz-1.13.0/`; `dist/safety.viz-1.12.0/` is unchanged from its tag. `site/vendor/study.builder/` is study.builder v0.5.2 (commit b6ac945), held to its record by `npm run study-builder:check`. Its five example protocols are changed from CDISC's DDF-RA files (CC-BY-4.0; attribution in `docs/DATA_SOURCES.md`). Release preparation: [#401](https://github.com/jwildfire/safety.viz/issues/401).
+
+# safety.viz v1.12.0
+
+**See it move:** the [annotated v1.12.0 demo](https://jwildfire.github.io/obot.roadmap/reports/sv-v1.12.0-demo/) has captures, try-it steps and the detail behind everything below.
+
+A release about time. Charts that show change over time can be read by visit or by study day, and say which, from one new setting, `x_axis`; the visit and study-day settings that pages already pass still build it. The gallery's demo data now carries both. Four charts read the study day from `DY` by default, and the outlier explorer's Measurement sequence axis is removed.
+
+## What's new
+
+- **Charts that show change over time switch between Visit and Study day.** The participant profile, its side panel in the lab charts, the outlier explorer and the QT drill-down carry the control. An option the data lacks is greyed with its reason. The histogram, outlier explorer, shift plot and delta-delta now read the study day from `DY` by default. [obot.roadmap#436](https://github.com/jwildfire/obot.roadmap/issues/436), [#368](https://github.com/jwildfire/safety.viz/issues/368), [#369](https://github.com/jwildfire/safety.viz/issues/369), [#370](https://github.com/jwildfire/safety.viz/issues/370), [#371](https://github.com/jwildfire/safety.viz/issues/371), [#372](https://github.com/jwildfire/safety.viz/issues/372), [#384](https://github.com/jwildfire/safety.viz/issues/384), PR [#379](https://github.com/jwildfire/safety.viz/pull/379)
+- **The demo app remembers each chart's view while the page is open.** [#373](https://github.com/jwildfire/safety.viz/issues/373), PR [#379](https://github.com/jwildfire/safety.viz/pull/379)
+- **With neither a visit nor a study day, the profile and the outlier explorer say so instead of drawing.** [#369](https://github.com/jwildfire/safety.viz/issues/369), [#371](https://github.com/jwildfire/safety.viz/issues/371), PR [#379](https://github.com/jwildfire/safety.viz/pull/379)
+- **hep-explorer's time slider steps by visit or by study day.** Its side panel opens on the same view. [obot.roadmap#437](https://github.com/jwildfire/obot.roadmap/issues/437), [#375](https://github.com/jwildfire/safety.viz/issues/375), PR [#381](https://github.com/jwildfire/safety.viz/pull/381)
+- **hep-explorer says when its 30-day timing test could not be run.** With no study day, points are drawn as crosses and the footnote says why. [#376](https://github.com/jwildfire/safety.viz/issues/376), PR [#381](https://github.com/jwildfire/safety.viz/pull/381)
+- **The demo data carries both the visit and the study day.** Every lab, vital-sign and ECG record keeps `DY` and `ABLFL` beside its visit, so hep-explorer's timing test measures days on the demo. [obot.roadmap#435](https://github.com/jwildfire/obot.roadmap/issues/435), [#365](https://github.com/jwildfire/safety.viz/issues/365), [#366](https://github.com/jwildfire/safety.viz/issues/366), PR [#378](https://github.com/jwildfire/safety.viz/pull/378)
+
+## Removed
+
+- **The outlier explorer's Measurement sequence axis is removed.** With no visit or study day in the data the chart shows a message instead of a chart. It now reads `VISITNUM` and `VISIT` by default and opens on Visit; pass `x_axis`, or those columns, to choose another axis. [#371](https://github.com/jwildfire/safety.viz/issues/371), [#384](https://github.com/jwildfire/safety.viz/issues/384), PR [#379](https://github.com/jwildfire/safety.viz/pull/379)
+
+## Also in this release
+
+- **The ×Baseline display reads the baseline flag when given `baseline_col`.** The participant profile, hep-explorer and hep-waterfall divide by the flagged record, not by a screening draw. [#367](https://github.com/jwildfire/safety.viz/issues/367), PR [#378](https://github.com/jwildfire/safety.viz/pull/378)
+- **Listings and tooltips name both the visit and the study day.** This covers hep-explorer, hep-waterfall, the shift plot and delta-delta; results over time adds each visit's median study day, and the Patient Journey's lab tooltips show the visit. [#374](https://github.com/jwildfire/safety.viz/issues/374), [#377](https://github.com/jwildfire/safety.viz/issues/377), PR [#379](https://github.com/jwildfire/safety.viz/pull/379), PR [#381](https://github.com/jwildfire/safety.viz/pull/381)
+- **Not in this release: an X-axis control in the AE explorer's and AE timelines' side panels, and `baseline_col` in the other charts' side panels.** The AE panels open on Study day. [#385](https://github.com/jwildfire/safety.viz/issues/385), [#386](https://github.com/jwildfire/safety.viz/issues/386)
+
+## Tests and provenance
+
+2,664 unit tests and 459 browser tests pass, with each chart's evidence page refreshed on the Linux runner. The release bundle is `dist/safety.viz-1.12.0/`; `dist/safety.viz-1.11.3/` is unchanged from its tag. Release preparation: [#380](https://github.com/jwildfire/safety.viz/issues/380); the review's fixes: [#384](https://github.com/jwildfire/safety.viz/issues/384).
+
+# safety.viz v1.11.3
+
+**See it move:** the [annotated v1.11.3 demo](https://jwildfire.github.io/obot.roadmap/reports/sv-v1.11.3-demo/) has captures, try-it steps and the detail behind everything below.
+
+A patch to the Safety Histogram: its axes are titled, and clicking a bar lists each record's visit. No value, bin or count changes; the default listing's CSV download gains the Visit column. safety.viz is now licensed under the Apache License 2.0.
+
+## What's new
+
+- **The Safety Histogram titles its axes.** The single-measure chart names the measure and its unit under the x-axis and counts results up the y-axis. On the small panels, pointing at a bar gives its range and count, and the overview says what the bars count. [obot.roadmap#430](https://github.com/jwildfire/obot.roadmap/issues/430), [#347](https://github.com/jwildfire/safety.viz/issues/347), PR [#349](https://github.com/jwildfire/safety.viz/pull/349), [#359](https://github.com/jwildfire/safety.viz/issues/359), PR [#360](https://github.com/jwildfire/safety.viz/pull/360)
+- **Clicking a histogram bar lists each record's visit.** A Visit column follows the participant ID when the chart is given `visit_col`, and the participant ID is listed once even when it is also a filter. The CSV download follows; a listing configured with `details` is unchanged. [obot.roadmap#430](https://github.com/jwildfire/obot.roadmap/issues/430), [#348](https://github.com/jwildfire/safety.viz/issues/348), PR [#350](https://github.com/jwildfire/safety.viz/pull/350)
+
+## Also in this release
+
+- **safety.viz is licensed under the Apache License 2.0,** the licence gsm.safety, gsm.bio and open.csr carry. PR [#346](https://github.com/jwildfire/safety.viz/pull/346)
+
+## Tests and provenance
+
+2,541 unit and 456 browser tests pass. `dist/safety.viz-1.11.3/` is the release bundle, and `dist/safety.viz-1.11.2/` is as v1.11.2 released it. [#351](https://github.com/jwildfire/safety.viz/issues/351), PR [#352](https://github.com/jwildfire/safety.viz/pull/352)
 
 # safety.viz v1.11.2
 

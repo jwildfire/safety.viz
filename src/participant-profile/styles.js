@@ -27,6 +27,11 @@ const MODULE_CSS = `
    is to say the expanded profile is the standalone renderer (decision D3). */
 .sv-rail-expanded .sv-profile-rail-body{padding:1rem}
 .sv-rail-expanded .sv-profile-controls{flex-direction:column;align-items:stretch;float:left;width:210px;margin:0 1.25rem .75rem 0;padding-right:1rem;border-right:1px solid #e3e8ee}
+/* The chart sits beside the floated control column, not under it: a canvas is
+   a block-level replaced element, which a float pushes down whole when it does
+   not fit beside it, leaving its card empty. A flow root narrows to fit. */
+.sv-rail-expanded .sv-profile-spaghetti{display:flow-root}
+.sv-rail-expanded .sv-profile-measure-wrap{clear:both}
 .sv-rail-expanded .sv-profile-spaghetti-card{height:360px}
 
 /* --- the cohort list (decision D8) ---------------------------------------- */
@@ -68,6 +73,11 @@ const MODULE_CSS = `
 .sv-profile-ae-tick{position:absolute;top:2px;transform:translateX(-50%);font-size:.65rem;color:#7b8b96;font-variant-numeric:tabular-nums}
 .sv-profile-ae-more,.sv-profile-ae-unplaceable{margin:.4rem 0 0;font-size:.72rem;color:#7b8b96}
 .sv-profile-ae-empty{margin:.3rem 0 .8rem;font-size:.82rem;color:#7b8b96}
+.sv-profile-ae-list-wrap{margin:.6rem 0 0}
+.sv-profile-ae-list-note{margin:0 0 .35rem;font-size:.76rem;color:#7b8b96}
+.sv-profile-ae-list{margin:0;padding:0 0 0 1.1rem;font-size:.8rem;color:#52616f;display:grid;gap:.15rem}
+.sv-profile-ae-list strong{color:#1f2933;font-weight:600}
+.sv-profile-controls .sv-xaxis-control{margin:0}
 .sv-profile-ae-soc-wrap{margin-top:.7rem}
 .sv-profile-ae-soc{list-style:none;margin:0;padding:0}
 .sv-profile-ae-soc li{display:flex;justify-content:space-between;gap:.6rem;font-size:.76rem;padding:.16rem 0;border-bottom:1px dotted #e3e8ee}

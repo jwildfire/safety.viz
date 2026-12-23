@@ -57,6 +57,7 @@ rather than reading pixels or private state. The pilot-data numbers live only in
 | PJE-ANCH-001   | PJE-ANCH-001       | #142  | clicking an adverse event anchors time on it and leaves the day domain unchanged      |
 | PJE-ANCH-003   | PJE-ANCH-003       | #142  | in-window marks stay full strength and out-of-window marks de-emphasize               |
 | PJE-PANEL-001  | PJE-PANEL-001      | #142  | the side panel lists the four context kinds with counts                               |
+| PJE-PANEL-002  | PJE-PANEL-002      | #409  | expanded, the side panel lies over the card and is as tall as what it holds           |
 | PJE-SRC-001    | PJE-SRC-001        | #142  | both a mark and a panel item jump to their source row                                 |
 | PJE-DATA-003   | PJE-DATA-003       | #142  | unusable rows are counted in the notes and exportable                                 |
 | PJE-DATA-005   | PJE-DATA-005       | #142  | an absent domain renders an explanatory empty lane and a disabled toggle              |
@@ -109,6 +110,7 @@ rather than reading pixels or private state. The pilot-data numbers live only in
 | PJE-EVT-003    | PJE-EVT-003        | #142  | `events.test.js` — `off` by name and by handler; `destroy` empties the element and clears every listener                                                   |
 | PJE-ACC-001    | PJE-ACC-001        | #142  | `palette.test.js` — contrast and ΔE recomputed in-test from the composited fills at full and de-emphasized strength                                        |
 | PJE-DEMO-001   | PJE-DEMO-001       | #142  | `demo-data.test.js` — the six builders' derivation rules plus the committed-file drift guard and the pharmaversesdtm provenance assertion                  |
+| PJE-XAX-001    | PJE-XAX-001        | #374  | `axis-names.test.js` — a lab tooltip reads "Week 8 · Day 57"                                                                                               |
 
 ## Known gaps, stated
 

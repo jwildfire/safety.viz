@@ -1,16 +1,7 @@
 import { execSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { test, expect, devices } from '@playwright/test';
 import { CANONICAL } from './evidence.js';
-import {
-  APP_LIBRARIES,
-  HOSTED_PITCH,
-  RBQM_CHARTS,
-  chartLinks,
-  libraryManifest,
-  rbqmTabOptions
-} from '../../scripts/app-libraries.mjs';
-import { pipelineFiles } from '../../scripts/rbqm-lib.mjs';
 
 // Docs-site smoke (#7): every available renderer's built demo page must mount
 // from the committed dist/ bundle with no console errors, served straight out
@@ -26,9 +17,6 @@ const config = JSON.parse(readFileSync(new URL('../../site/config.json', import.
 const available = config.renderers.filter((renderer) => renderer.status === 'available');
 const manifestFile = new URL('../../src/data/portfolio.json', import.meta.url);
 const manifest = JSON.parse(readFileSync(manifestFile, 'utf8'));
-// bio.viz's chart list, from its vendored bundle: the demo app carries its
-// charts and the Domains page lists them (#182).
-const bioManifest = libraryManifest(APP_LIBRARIES[0]);
 const has = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
 
 // What a page's main content lays out past the viewport, and whether a box
@@ -70,479 +58,28 @@ test.describe('docs site', () => {
     execSync('npm run site', { stdio: 'inherit', cwd: new URL('../..', import.meta.url) });
   });
 
-  test('APP-PAGE-013: the built demo app is its own page at demo/, mounted on the demo study with every chart of both libraries and no console errors (#150, #182)', async ({
-    page
-  }) => {
-    const errors = [];
-    page.on('pageerror', (error) => errors.push(error.message));
-    page.on('console', (msg) => {
-      if (msg.type() === 'error') errors.push(msg.text());
-    });
-    await page.goto('/_site/demo/index.html');
-    await page.evaluate('window.__safetyVizApp.ready');
-    // The title names the chart the app opens on (#270).
-    await expect(page).toHaveTitle('Histogram · safety.viz demo');
-    await expect(page.locator('.sva-count')).toHaveText(
-      '18 of 18 charts supported by the loaded data'
+  // The demo app now lives at study.viz (#437). The header still offers it,
+  // and the addresses it was served at on this site send a reader on there.
+  const STUDY_VIZ = 'https://jwildfire.github.io/study.viz/';
+  // study.viz's site answered from here, so the tests ask nothing of the network
+  // and see where the browser was sent.
+  const answerForStudyViz = (target) =>
+    target.route(/^https:\/\/jwildfire\.github\.io\/study\.viz\//, (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'text/html',
+        body: '<!doctype html><title>study.viz</title><p>study.viz</p>'
+      })
     );
-    await expect(page.locator('.sva-chart canvas:visible').first()).toBeVisible();
-    await expect(page.locator('.sva-tab[data-domain="biomarkers"] .sva-tab-count')).toHaveText('5');
-    // Its description counts the charts it carries (#212).
-    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
-      'content',
-      /thirteen clinical safety charts and five biomarker charts/
-    );
-    // Its own header, not the docs site's.
-    await expect(page.locator('.sva-header .sva-wordmark')).toHaveText('safety.viz');
-    await expect(page.locator('.site-header')).toHaveCount(0);
-    // Its links lead back into the site, and to the single file as a download (#152).
-    await expect(page.locator('.sva-links a[data-link="docs"]')).toHaveAttribute(
-      'href',
-      '../index.html'
-    );
-    const download = page.locator('.sva-links a[data-link="download"]');
-    await expect(download).toHaveAttribute('href', './safety.viz-app.html');
-    await expect(download).toHaveAttribute('download', '');
-    const response = await page.request.get('/_site/demo/safety.viz-app.html');
-    expect(response.ok()).toBe(true);
-    expect(await response.text()).toContain('<title>safety.viz demo</title>');
-    await page.locator('.sva-links a[data-link="domains"]').click();
-    await expect(page).toHaveURL(/\/_site\/domains\/index\.html$/);
-    // The docs site's nav reaches the app from anywhere.
-    await page.goto('/_site/index.html');
-    await expect(page.locator('.site-nav a[href="demo/index.html"]')).toHaveText('Demo app');
-    expect(errors).toEqual([]);
-  });
-
-  test('APP-PAGE-039: the docs pages and the demo app serve the same favicon, the hex mark, and the app’s wordmark leads to the docs home (#270)', async ({
-    page
-  }) => {
-    const icon = () => page.locator('link[rel="icon"]');
-    await page.goto('/_site/demo/index.html');
-    await page.evaluate('window.__safetyVizApp.ready');
-    await expect(icon()).toHaveCount(1);
-    const app = await icon().getAttribute('href');
-    expect(app.startsWith('data:image/svg+xml,')).toBe(true);
-    expect(decodeURIComponent(app).match(/<polygon/g)).toHaveLength(7);
-    // The wordmark is the way back to the docs: one click, to the docs home.
-    await expect(page.locator('a.sva-brand')).toHaveAttribute('href', '../index.html');
-    await page.locator('a.sva-brand').click();
-    await expect(page).toHaveURL(/\/_site\/index\.html$/);
-    await expect(icon()).toHaveCount(1);
-    expect(await icon().getAttribute('href')).toBe(app);
-    // A chart's own pages and the Domains page carry it too.
-    for (const address of [
-      '/_site/histogram/index.html',
-      '/_site/histogram/evidence.html',
-      '/_site/domains/index.html'
-    ]) {
-      await page.goto(address);
-      expect(await icon().getAttribute('href'), address).toBe(app);
-    }
-  });
-
-  test('APP-PAGE-044: on the built demo page at 1,280 pixels there is no line on first open, the chart starts under the header, and the header is one row with every tab on it (#321)', async ({
-    page
-  }) => {
-    await page.setViewportSize({ width: 1280, height: 720 });
-    await page.goto('/_site/demo/index.html');
-    await page.evaluate('window.__safetyVizApp.ready');
-    await page.evaluate(() => document.fonts.ready);
-    await expect(page.locator('.sva-welcome')).toHaveCount(0);
-    await expect(page.locator('.sva-main')).not.toContainText('You are looking at');
-    const header = await page.locator('.sva-header').boundingBox();
-    const chart = await page.locator('.sva-chart').boundingBox();
-    expect(chart.y - (header.y + header.height)).toBeLessThan(30);
-    // The header's first row holds the wordmark and all six tabs on one line.
-    const tops = await page
-      .locator('.sva-tabs > *')
-      .evaluateAll((elements) =>
-        elements.map((element) => Math.round(element.getBoundingClientRect().top))
-      );
-    expect(tops).toHaveLength(6);
-    expect(new Set(tops).size).toBe(1);
-    await expect(page.locator('.sva-item[data-view="data"] .sva-tag')).toHaveText('Pilot study');
-  });
-  test('APP-PAGE-031: on the built demo page every chart’s footnote leads where its pages are: each safety chart’s test evidence, and the clinical guide of the six that have one, are pages the site serves; a biomarker chart’s test evidence is on bio.viz’s site (#246)', async ({
-    page
-  }) => {
-    const errors = [];
-    page.on('pageerror', (error) => errors.push(error.message));
-    page.on('console', (msg) => {
-      if (msg.type() === 'error') errors.push(msg.text());
-    });
-    await page.goto('/_site/demo/index.html');
-    await page.evaluate('window.__safetyVizApp.ready');
-    const expected = chartLinks({ site: '../' });
-    const guided = [];
-    for (const [module, entry] of Object.entries({ ...manifest.modules, ...bioManifest.modules })) {
-      await page.evaluate((id) => window.__safetyVizApp.select(id), module);
-      const footnote = page.locator('.sva-chart-links');
-      await expect(footnote, module).toHaveCount(1);
-      await expect(footnote.locator('.sva-chart-links-title')).toHaveText(`${entry.title}:`);
-      const links = await footnote
-        .locator('a')
-        .evaluateAll((anchors) =>
-          anchors.map((a) => [a.dataset.link, a.getAttribute('href'), a.href, a.textContent])
-        );
-      expect(Object.fromEntries(links.map(([key, href]) => [key, href])), module).toEqual(
-        expected[module]
-      );
-      if (has(bioManifest.modules, module)) {
-        // Another site: the address is held to bio.viz's, and not asked for here.
-        expect(links).toEqual([
-          [
-            'evidence',
-            `${APP_LIBRARIES[0].site}${module}/evidence.html`,
-            `${APP_LIBRARIES[0].site}${module}/evidence.html`,
-            'Test evidence'
-          ]
-        ]);
-        continue;
-      }
-      // The address as the browser resolves it from the app's page is a page the site serves.
-      const titles = { guide: 'clinical guide', evidence: 'test evidence' };
-      for (const [key, , resolved, words] of links) {
-        expect(new URL(resolved).pathname, module).toBe(`/_site/${module}/${key}.html`);
-        const response = await page.request.get(resolved);
-        expect(response.ok(), resolved).toBe(true);
-        expect(await response.text(), resolved).toContain(
-          `<title>${entry.title} ${titles[key]} · safety.viz</title>`
-        );
-        expect(words).toBe(key === 'guide' ? 'Clinical guide' : 'Test evidence');
-      }
-      if (links.some(([key]) => key === 'guide')) guided.push(module);
-    }
-    expect(guided).toEqual(
-      available
-        .filter((renderer) => renderer.guide && has(manifest.modules, renderer.module))
-        .map((renderer) => renderer.module)
-        .sort(
-          (a, b) =>
-            Object.keys(manifest.modules).indexOf(a) - Object.keys(manifest.modules).indexOf(b)
-        )
-    );
-    expect(guided).toHaveLength(6);
-    expect(errors).toEqual([]);
-  });
-
-  test('APP-PAGE-030: on the built demo page a chart’s footnote sits under the chart, its link opens in a new tab and the app keeps its study and its chart; at a 390px viewport the footnote wraps and the page does not scroll sideways (#246)', async ({
-    page,
-    context
-  }) => {
-    await page.goto('/_site/demo/index.html#hep-explorer');
-    await page.evaluate('window.__safetyVizApp.ready');
-    const chart = page.locator('.sva-chart');
-    const footnote = page.locator('.sva-chart-links');
-    await expect(chart.locator('canvas:visible').first()).toBeVisible();
-    await expect(footnote).toHaveText('Hepatic Safety Explorer: Clinical guide · Test evidence');
-    const box = async (locator) => locator.boundingBox();
-    expect((await box(footnote)).y).toBeGreaterThanOrEqual(
-      (await box(chart)).y + (await box(chart)).height
-    );
-    const [guide] = await Promise.all([
-      context.waitForEvent('page'),
-      footnote.locator('a[data-link="guide"]').click()
-    ]);
-    await guide.waitForLoadState();
-    await expect(guide).toHaveURL(/\/_site\/hep-explorer\/guide\.html$/);
-    await expect(guide).toHaveTitle('Hepatic Safety Explorer clinical guide · safety.viz');
-    // The new tab was handed nothing of the app's page.
-    expect(await guide.evaluate(() => window.opener)).toBeNull();
-    await guide.close();
-    // The app's page did not move: the same address, study and chart.
-    await expect(page).toHaveURL(/\/_site\/demo\/index\.html#hep-explorer$/);
-    await expect(page.locator('.sva-count')).toHaveText(
-      '18 of 18 charts supported by the loaded data'
-    );
-    await expect(chart.locator('canvas:visible').first()).toBeVisible();
-
-    await page.setViewportSize({ width: 390, height: 844 });
-    await expect(footnote).toBeVisible();
-    await footnote.scrollIntoViewIfNeeded();
-    expect(
-      await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
-    ).toBeLessThanOrEqual(0);
-    const narrow = await box(footnote);
-    expect(narrow.x).toBeGreaterThanOrEqual(0);
-    expect(narrow.x + narrow.width).toBeLessThanOrEqual(390);
-  });
-
-  test('APP-BIO-012: the built demo page serves bio.viz’s vendored bundle beside the app, whole but for its source-map comment, lists the biomarker charts in their own tab and holds at a 390px viewport (#182)', async ({
-    page
-  }) => {
-    const errors = [];
-    page.on('pageerror', (error) => errors.push(error.message));
-    page.on('console', (msg) => {
-      if (msg.type() === 'error') errors.push(msg.text());
-    });
-    const [bioViz] = APP_LIBRARIES;
-    const response = await page.request.get(`/_site/demo/${bioViz.file}`);
-    expect(response.ok()).toBe(true);
-    // Served whole, less only the source-map comment line: no map is served.
-    const served = await response.text();
-    const vendored = readFileSync(new URL(`../../${bioViz.path}`, import.meta.url), 'utf8');
-    expect(vendored).toContain('//# sourceMappingURL=');
-    expect(served).not.toContain('sourceMappingURL');
-    expect(served).toBe(vendored.replace(/^\/\/# sourceMappingURL=.*$\n?/gm, ''));
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/_site/demo/index.html');
-    await page.evaluate('window.__safetyVizApp.ready');
-    const biomarkers = page.locator('.sva-tab[data-domain="biomarkers"]');
-    await biomarkers.scrollIntoViewIfNeeded();
-    await biomarkers.click();
-    await expect(page.locator('.sva-group[data-group="biomarkers"] .sva-item-title')).toHaveText(
-      Object.values(bioManifest.modules).map((entry) => entry.title)
-    );
-    await expect(page.locator('.sva-chart .sv-root')).toBeVisible();
-    const overflow = () =>
-      page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-    expect(await overflow()).toBeLessThanOrEqual(0);
-    // As built, the group comparison opens on its trend tiles, a tile opens its
-    // biomarker over time, and the cross-tabulation draws its table (#212).
-    await expect(page.locator('.sva-chart .bv-tile').first()).toBeVisible();
-    await page.locator('.sva-chart .bv-tile').first().click();
-    await expect(page.locator('.sva-chart .bv-trail')).toHaveAttribute('data-level', 'over-time');
-    await expect(page.locator('.sva-chart .bv-time-table')).toBeVisible();
-    expect(await overflow()).toBeLessThanOrEqual(0);
-    const crossTab = page.locator('.sva-item[data-view="cross-tab"]');
-    await crossTab.scrollIntoViewIfNeeded();
-    await crossTab.click();
-    await expect(page.locator('.sva-chart table.bv-crosstab')).toBeVisible();
-    expect(await overflow()).toBeLessThanOrEqual(0);
-    expect(errors).toEqual([]);
-  });
-
-  test('APP-R-014: the built demo page shows the control that starts R with the biomarker charts, serves the statistics file beside the app as it was vendored, says what the app promises, and starts R when pressed (#183)', async ({
-    page
-  }) => {
-    test.setTimeout(240000);
-    const errors = [];
-    page.on('pageerror', (error) => errors.push(error.message));
-    const requests = [];
-    page.on('request', (request) => requests.push(request.url()));
-    const [bioViz] = APP_LIBRARIES;
-    const response = await page.request.get(`/_site/demo/${bioViz.r.statistics.file}`);
-    expect(response.ok()).toBe(true);
-    expect(
-      (await response.body()).equals(
-        readFileSync(new URL(`../../${bioViz.r.statistics.path}`, import.meta.url))
-      )
-    ).toBe(true);
-    await page.goto('/_site/demo/index.html');
-    await page.evaluate('window.__safetyVizApp.ready');
-    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
-      'content',
-      /Files you load are read in your browser and never uploaded; starting R downloads R from webr\.r-wasm\.org/
-    );
-    await expect(page.locator('.sva-footer .sva-pitch')).toHaveText(HOSTED_PITCH);
-    await page.locator('.sva-tab[data-domain="biomarkers"]').click();
-    await expect(page.locator('.sva-charts > .sva-r .sva-action')).toHaveText('Start R');
-    // Shown, not pressed: nothing is asked of R's hosts.
-    expect(requests.filter((url) => /webr\.r-wasm\.org|statistics\.R/.test(url))).toEqual([]);
-    // Pressed on the page as built: its own factory and its own `./statistics.R`
-    // start R, and a chart prints R's answer.
-    await page.evaluate(() => window.__safetyVizApp.select('association-scatter'));
-    await page.locator('.sva-charts > .sva-r .sva-action').click();
-    await expect(page.locator('.sva-chart .bv-statistic').first()).toContainText(
-      "Pearson's product-moment correlation",
-      { timeout: 150000 }
-    );
-    await expect(page.locator('.sva-charts > .sva-r .sva-chip')).toHaveText('R ready▾');
-    expect(requests).toContain(new URL('/_site/demo/statistics.R', page.url()).href);
-    expect(errors).toEqual([]);
-  });
-
-  // Starts real R, so it runs in the check's real-R job (CONTRIBUTING.md, "How the
-  // check is laid out"). Prettier would re-indent the whole test to fit the tag.
-  // prettier-ignore
-  test('APP-RBQM-031: the built demo page carries the RBQM tab, which says it is Experimental on the corner of its view, and serves everything the tab asks for from beside the app: the pipeline’s R and each workflow file as the repository has it, and gsm.viz’s bundle. Nothing of it is asked for before the press. On the RBQM study, Start R starts real R from the page as built, with gsm’s packages from beside the app, and the overview, the scatter plot and the bar chart are drawn (#235)', { tag: '@real-r' }, async ({
-    page
-  }) => {
-    // It downloads R and some forty packages, then runs every workflow.
-    test.setTimeout(420000);
-    const errors = [];
-    page.on('pageerror', (error) => errors.push(error.message));
-    const requests = [];
-    page.on('request', (request) => requests.push(request.url()));
-    // What the page hands the tab, each answered from beside the app.
-    const options = rbqmTabOptions();
-    const given = pipelineFiles();
-    expect(options.r.files).toHaveLength(given.length);
-    for (const [index, { url }] of options.r.files.entries()) {
-      const response = await page.request.get(new URL(url, 'http://x/_site/demo/').pathname);
-      expect(response.ok(), url).toBe(true);
-      expect(
-        (await response.body()).equals(
-          readFileSync(new URL(`../../${given[index].file}`, import.meta.url))
-        ),
-        url
-      ).toBe(true);
-    }
-    expect((await page.request.get(`/_site/demo/${RBQM_CHARTS.file}`)).ok()).toBe(true);
-    await page.goto('/_site/demo/index.html');
-    await page.evaluate('window.__safetyVizApp.ready');
-    const tab = page.locator('.sva-tab[data-tab="rbqm"]');
-    await expect(tab.locator('.sva-tab-title')).toHaveText('RBQM');
-    await expect(tab.locator('.sva-badge')).toHaveCount(0);
-    await page.locator('.sva-item[data-view="data"]').click();
-    await page.locator('.sva-side select.sva-study').selectOption('rbqm');
-    await expect(page.locator('.sva-loaded-name')).toHaveCount(9);
-    await tab.click();
-    await expect(page.locator('.sva-corner .sv-status-word')).toHaveText('Experimental');
-    await expect(page.locator('.sva-corner .sv-status-tip')).toHaveText(
-      'Experimental: new in 1.10. R runs in the browser, and what the tab shows may still change.',
-      { useInnerText: false }
-    );
-    await expect(page.locator('.sva-rbqm-status')).toHaveText(
-      'The site metrics cannot be worked out without R. Start R to run them: about 55 MB, downloaded once. The study’s data stays in this browser.'
-    );
-    // What starting R downloads, and from where, is on the control (#280).
-    await expect(page.locator('.sva-charts > .sva-r .sva-r-row')).toHaveAttribute(
-      'title',
-      'Site metrics need R. Start R to run them: about 55 MB, downloaded once from webr.r-wasm.org, repo.r-wasm.org and this page. The study’s data stays in this browser.'
-    );
-    // Shown, not pressed: nothing is asked of R's hosts, nor of the page for R's files or the charts.
-    expect(requests.filter((url) => /r-wasm|pipeline\.R|\.yaml$|gsm\.viz\.js/.test(url))).toEqual(
-      []
-    );
-    await page.locator('.sva-rbqm-start').click();
-    await expect(page.locator('.sva-rbqm-table table.group-overview')).toBeVisible({
-      timeout: 360000
-    });
-    await expect(page.locator('.sva-rbqm-table tbody tr')).toHaveCount(150);
-    // A metric's page, from its item in the tab's row (#279).
-    await page.locator('.sva-view-item[data-item="kri0001"]').click();
-    await expect(page).toHaveURL(/#rbqm\/kri0001$/);
-    await expect(page.locator('.sva-rbqm-figures canvas')).toHaveCount(2);
-    await expect(tab.locator('.sva-tab-count')).toHaveText('8 of 8');
-    // Each came from where the page as built serves it.
-    const own = (path) => new URL(`/_site/demo/${path}`, page.url()).href;
-    expect(requests).toContain(own('rbqm/pipeline.R'));
-    expect(requests).toContain(own(RBQM_CHARTS.file));
-    expect(requests.some((url) => url.startsWith(own('r-wasm/bin/emscripten/contrib/')))).toBe(
-      true
-    );
-    expect(errors).toEqual([]);
-  });
-
-  test('APP-LIB-026: on the built demo page, when bio.viz’s script does not load, the safety charts mount as before and the page says the biomarker charts are not shown and why, in every view (#193)', async ({
-    page
-  }) => {
-    const errors = [];
-    page.on('pageerror', (error) => errors.push(error.message));
-    await page.route(/\/bio\.viz\.js$/, (route) =>
-      route.fulfill({ status: 404, body: 'not here' })
-    );
-    await page.goto('/_site/demo/index.html');
-    await page.evaluate('window.__safetyVizApp.ready');
-    const said =
-      'The bio.viz charts are not shown: bio.viz.js did not load on this page, or failed as it loaded.';
-    await expect(page.locator('.sva-library-notes')).toHaveText(said);
-    // The three domains' tabs and the RBQM tab, which is no chart of bio.viz's (#235).
-    await expect(page.locator('.sva-tab')).toHaveCount(4);
-    await expect(page.locator('.sva-tab[data-domain]')).toHaveCount(3);
-    await expect(page.locator('.sva-count')).toHaveText(
-      `${Object.keys(manifest.modules).length} of ${Object.keys(manifest.modules).length} charts supported by the loaded data`
-    );
-    await page.evaluate(() => window.__safetyVizApp.select('data'));
-    await expect(page.locator('.sva-library-notes')).toHaveText(said);
-    await page.evaluate(() => window.__safetyVizApp.select('histogram'));
-    await expect(page.locator('.sva-library-notes')).toHaveText(said);
-    await expect(page.locator('.sva-chart .sv-root')).toBeVisible();
-    expect(errors).toEqual([]);
-  });
-
-  test('APP-PAGE-028: the hosted app fetches its typefaces from beside it as it opens, and nothing once a file is chosen, whatever script its names are in (#165)', async ({
-    page
-  }) => {
-    const errors = [];
-    page.on('pageerror', (error) => errors.push(error.message));
-    page.on('console', (msg) => {
-      if (msg.type() === 'error') errors.push(msg.text());
-    });
-    const opening = [];
-    const record = (list) => (request) => {
-      if (!/^(blob|data):/.test(request.url())) list.push(request.url());
-    };
-    page.on('request', record(opening));
-    await page.goto('/_site/demo/index.html');
-    await page.evaluate('window.__safetyVizApp.ready');
-    await page.evaluate(async () => {
-      await document.fonts.ready;
-    });
-
-    // Nothing is asked of another host: the typefaces are the site's own files.
-    const site = `${new URL(page.url()).origin}/_site/`;
-    expect(opening.filter((url) => !url.startsWith(site))).toEqual([]);
-    // Every face the page declares was fetched as the page opened, and is
-    // loaded — including the weights the first view does not use.
-    const fetched = opening
-      .filter((url) => /\.woff2?$/.test(url))
-      .map((url) => url.slice(site.length));
-    const faces = await page.evaluate(() =>
-      [...document.fonts].map((face) => [face.family.replace(/"/g, ''), face.weight, face.status])
-    );
-    expect(faces).toEqual([
-      ['Instrument Sans', '400 700', 'loaded'],
-      ['Instrument Serif', '400', 'loaded'],
-      ['IBM Plex Mono', '400', 'loaded'],
-      ['IBM Plex Mono', '500', 'loaded'],
-      ['IBM Plex Mono', '600', 'loaded']
-    ]);
-    expect([...new Set(fetched)].sort()).toEqual([
-      'demo/fonts/ibm-plex-mono-latin-400-normal.woff2',
-      'demo/fonts/ibm-plex-mono-latin-500-normal.woff2',
-      'demo/fonts/ibm-plex-mono-latin-600-normal.woff2',
-      'demo/fonts/instrument-sans-latin-wght-normal.woff2',
-      'demo/fonts/instrument-serif-latin-400-normal.woff2'
-    ]);
-    // Each family's licence is served beside its files.
-    for (const family of ['instrument-sans', 'instrument-serif', 'ibm-plex-mono']) {
-      const licence = await page.request.get(`/_site/demo/fonts/LICENSE-${family}.txt`);
-      expect(licence.ok(), family).toBe(true);
-      expect(await licence.text()).toContain('SIL OPEN FONT LICENSE');
-    }
-
-    // A file of the user's own, named and filled in Greek, Cyrillic and
-    // accented Latin: a subsetted web font would fetch more of itself now.
-    const after = [];
-    page.on('request', record(after));
-    await page.locator('.sva-item[data-view="data"]').click();
-    const rows = ['01', '02', '03'].flatMap((id) => [
-      `${id},Креатинин,80,μmol/L,60,110,Wizyta Łódź 1,1,1,Ασθενής,01,F,WHITE`,
-      `${id},Alanine Aminotransferase,20,U/L,5,40,Wizyta Łódź 1,1,1,Ασθενής,01,F,WHITE`
-    ]);
-    await page.locator('.sva-file-input').setInputFiles({
-      name: 'Λαβ-мои.csv',
-      mimeType: 'text/csv',
-      buffer: Buffer.from(
-        `USUBJID,TEST,STRESN,STRESU,STNRLO,STNRHI,VISIT,VISITNUM,DY,ARM,SITEID,SEX,RASĂ\n${rows.join('\n')}\n`
-      )
-    });
-    await expect(page.locator('.sva-file[data-domain="bds"] .sva-file-name')).toHaveText(
-      'Λαβ-мои.csv'
-    );
-    await page.locator('.sva-tab[data-domain="bds"]').click();
-    await expect(page.locator('.sva-chart canvas:visible').first()).toBeVisible();
-    await page.locator('.sva-item[data-view="data"]').click();
-    await expect(page.locator('.sva-loaded-file[data-domain="bds"] .sva-loaded-name')).toHaveText(
-      'Λαβ-мои.csv'
-    );
-    await page.evaluate(async () => {
-      await document.fonts.ready;
-    });
-    expect(after).toEqual([]);
-    expect(errors).toEqual([]);
-  });
 
   test('APP-PAGE-029: the header sets the Demo app link apart with a border and an arrow, and still fits a phone (#172)', async ({
     page
   }) => {
+    await answerForStudyViz(page);
     await page.goto('/_site/index.html');
     const link = page.locator('.site-nav a.nav-app');
     await expect(link).toHaveText('Demo app');
-    await expect(link).toHaveAttribute('href', 'demo/index.html');
+    await expect(link).toHaveAttribute('href', STUDY_VIZ);
     // It is the first entry of the header, ahead of Gallery.
     expect(
       await page.evaluate(() => document.querySelector('.site-nav').firstElementChild.className)
@@ -563,9 +100,9 @@ test.describe('docs site', () => {
       border: 0,
       arrow: false
     });
-    // It leads to the app.
+    // It leads to the app, on study.viz's site (#437).
     await link.click();
-    await expect(page).toHaveURL(/\/_site\/demo\/index\.html/);
+    await expect(page).toHaveURL(STUDY_VIZ);
     // On a phone the header wraps and the page does not scroll sideways.
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/_site/index.html');
@@ -575,35 +112,136 @@ test.describe('docs site', () => {
     ).toBeLessThanOrEqual(0);
   });
 
-  test('APP-LOAD-022: the built site serves every demo study beside the app, and the app loads each (#159)', async ({
+  test('APP-PAGE-039: the built docs pages serve the same favicon, the hex mark, as a data address: the home page, a chart’s demo and evidence pages and the Domains page (#270)', async ({
     page
   }) => {
-    const errors = [];
-    page.on('pageerror', (error) => errors.push(error.message));
-    page.on('console', (msg) => {
-      if (msg.type() === 'error') errors.push(msg.text());
-    });
-    await page.goto('/_site/demo/index.html#data');
-    await page.evaluate('window.__safetyVizApp.ready');
-    const menu = page.locator('.sva-side select.sva-study');
-    await expect(menu).toHaveValue('pilot');
-    for (const [study, files] of [
-      ['renamed', ['dm.csv', 'ae.csv', 'labs_final.csv', 'ecg.json']],
-      ['liver', ['adbds-abnbl.csv']],
-      [
-        'rbqm',
-        'SUBJ AE PD LB STUDCOMP SDRGCOMP SITE STUDY ENROLL'
-          .split(' ')
-          .map((domain) => `Raw_${domain}.csv`)
-      ],
-      ['pilot', ['adsl.csv', 'adae.csv', 'adbds.csv', 'adeg.csv']]
+    // The unit test holds what the shell renders; this holds what the built
+    // site serves. It was one test with the demo app's page until the app
+    // left (#438), and the docs pages' half is kept here.
+    const icon = () => page.locator('link[rel="icon"]');
+    await page.goto('/_site/index.html');
+    await expect(icon()).toHaveCount(1);
+    const home = await icon().getAttribute('href');
+    expect(home.startsWith('data:image/svg+xml,')).toBe(true);
+    expect(decodeURIComponent(home).match(/<polygon/g)).toHaveLength(7);
+    for (const address of [
+      '/_site/histogram/index.html',
+      '/_site/histogram/evidence.html',
+      '/_site/domains/index.html'
     ]) {
-      await menu.selectOption(study);
-      await expect(page.locator('.sva-loaded-name')).toHaveText(files);
+      await page.goto(address);
+      await expect(icon()).toHaveCount(1);
+      expect(await icon().getAttribute('href'), address).toBe(home);
     }
-    expect((await page.request.get('/_site/demo/renamed/dm.csv')).ok()).toBe(true);
-    expect((await page.request.get('/_site/demo/rbqm/Raw_LB.csv')).ok()).toBe(true);
-    expect(errors).toEqual([]);
+  });
+
+  test('SITE-SHARE-001: the built site serves the link-share picture at its root, the committed PNG of 1200 by 630 pixels, under 1 MB (#459)', async ({
+    page
+  }) => {
+    const built = readFileSync(new URL('../../_site/share.png', import.meta.url));
+    expect(built.equals(readFileSync(new URL('../../site/share.png', import.meta.url)))).toBe(true);
+    expect(built.toString('latin1', 1, 4)).toBe('PNG');
+    expect([built.readUInt32BE(16), built.readUInt32BE(20)]).toEqual([1200, 630]);
+    expect(built.length).toBeLessThan(1024 * 1024);
+    const response = await page.goto('/_site/share.png');
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toBe('image/png');
+  });
+
+  test('SITE-SHARE-002: every page the build writes carries every link-share tag: its own title, description and address, the picture’s absolute https address and the large-picture card (#459)', async ({
+    page
+  }) => {
+    const siteRoot = new URL('../../_site/', import.meta.url);
+    const pages = readdirSync(siteRoot, { recursive: true })
+      .map((file) => String(file).split('\\').join('/'))
+      .filter((file) => file.endsWith('.html'))
+      .sort();
+    // The home page, the About, Architecture, Domains and kit pages, each
+    // available chart's demo, evidence and API pages (and its guide, when it
+    // has one), and the two forwarding pages at demo/.
+    const available = config.renderers.filter((renderer) => renderer.status === 'available');
+    const guides = available.filter((renderer) => renderer.guide).length;
+    expect(pages).toHaveLength(5 + available.length * 3 + guides + 2);
+    const keys = [
+      'description',
+      'og:type',
+      'og:site_name',
+      'og:title',
+      'og:description',
+      'og:url',
+      'og:image',
+      'og:image:width',
+      'og:image:height',
+      'og:image:alt',
+      'twitter:card'
+    ];
+    for (const file of pages) {
+      const html = readFileSync(new URL(file, siteRoot), 'utf8');
+      const head = html.slice(0, html.indexOf('</head>'));
+      const tags = {};
+      for (const [element] of head.matchAll(/<meta\b[^>]*>/g)) {
+        const key = /\b(?:name|property)="([^"]+)"/.exec(element)?.[1];
+        if (key) tags[key] = /\bcontent="([^"]*)"/.exec(element)?.[1];
+      }
+      for (const key of keys) {
+        expect(tags[key], `${file}: ${key}`).toBeTruthy();
+      }
+      expect(tags['og:type'], file).toBe('website');
+      expect(tags['og:site_name'], file).toBe('safety.viz');
+      expect(tags['og:image'], file).toBe('https://jwildfire.github.io/safety.viz/share.png');
+      expect(tags['og:image:width'], file).toBe('1200');
+      expect(tags['og:image:height'], file).toBe('630');
+      expect(tags['twitter:card'], file).toBe('summary_large_image');
+      expect(tags['og:description'], file).toBe(tags.description);
+      const own = `https://jwildfire.github.io/safety.viz/${file.replace(/(^|\/)index\.html$/, '$1')}`;
+      expect(tags['og:url'], file).toBe(own);
+      const title = /<title>([^<]*)<\/title>/.exec(head)?.[1];
+      expect(tags['og:title'], file).toBe(title);
+    }
+    // A browser reads the same tags from a built page.
+    await page.goto('/_site/histogram/index.html');
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      'content',
+      'https://jwildfire.github.io/safety.viz/share.png'
+    );
+    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+      'content',
+      'summary_large_image'
+    );
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+      'content',
+      'https://jwildfire.github.io/safety.viz/histogram/'
+    );
+  });
+
+  test('the demo app’s old addresses send a reader on to study.viz: demo/#rbqm opens study.viz at #rbqm, the part after ? and # is kept, the single file’s old address opens study.viz’s single file, and a browser with no script is sent on too; demo/ holds those two pages and nothing else (#437)', async ({
+    page,
+    browser
+  }) => {
+    expect(readdirSync(new URL('../../_site/demo', import.meta.url)).sort()).toEqual([
+      'index.html',
+      'safety.viz-app.html'
+    ]);
+    await answerForStudyViz(page);
+    for (const [from, to] of [
+      ['/_site/demo/#rbqm', `${STUDY_VIZ}#rbqm`],
+      ['/_site/demo/index.html#rbqm', `${STUDY_VIZ}#rbqm`],
+      ['/_site/demo/?x=1#rbqm', `${STUDY_VIZ}?x=1#rbqm`],
+      ['/_site/demo/', STUDY_VIZ],
+      ['/_site/demo/safety.viz-app.html', `${STUDY_VIZ}study.viz-app.html`]
+    ]) {
+      await page.goto(from);
+      await expect(page, from).toHaveURL(to);
+      await expect(page.locator('p')).toHaveText('study.viz');
+    }
+    // With no script the meta refresh sends the reader to study.viz itself,
+    // and the page says where the app is, with the link.
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const plain = await context.newPage();
+    await answerForStudyViz(plain);
+    await plain.goto('/_site/demo/#rbqm');
+    await expect(plain).toHaveURL(STUDY_VIZ);
+    await context.close();
   });
 
   // The status label on the docs site (#275, obot.roadmap#403): one chart of each
@@ -1084,11 +722,12 @@ test.describe('docs site', () => {
       );
       // Every chart reads the standard set, so there is no section for charts
       // outside it, and the experimental Patient Journey Explorer is not listed (#165).
-      // The biomarker charts the demo app carries follow safety.viz's (#182).
-      await expect(page.locator('section.chart-needs h3')).toHaveText([
-        ...modules.map((entry) => entry.title),
-        ...Object.values(bioManifest.modules).map((entry) => entry.title)
-      ]);
+      // Only safety.viz's charts are listed. bio.viz's charts are not listed here
+      // any more (#437): bio.viz's own site describes them.
+      await expect(page.locator('section.chart-needs h3')).toHaveText(
+        modules.map((entry) => entry.title)
+      );
+      await expect(page.locator('section.library-charts')).toHaveCount(0);
       await expect(page.locator('#outside')).toHaveCount(0);
       await expect(page.locator('.domains-page')).not.toContainText('Patient Journey');
 

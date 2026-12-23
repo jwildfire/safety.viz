@@ -2,7 +2,7 @@
 
 ## When to use this chart — and when not to
 
-The Hepatic ALT Waterfall is an interactive version of the **modified waterfall plot** published as Figure 5 of Amirzadegan et al., "Emerging Tools to Support DILI Assessment in Clinical Trials with Abnormal Baseline Serum Liver Tests or Pre-existing Liver Diseases" (_Drug Safety_ 2025;48(5):443–453). It exists for one specific problem: **a trial that deliberately enrols participants whose liver tests are already abnormal at baseline.**
+The Hepatic ALT Waterfall is an interactive version of the **modified waterfall plot** published as Figure 5 of Amirzadegan et al., "Emerging Tools to Support DILI Assessment in Clinical Trials with Abnormal Baseline Serum Liver Tests or Pre-existing Liver Diseases" (_Drug Safety_ 2025;48(5):443–453). It exists for one specific problem: **a trial that deliberately enrolls participants whose liver tests are already abnormal at baseline.**
 
 The classic eDISH plot places each participant at their peak ALT and peak total bilirubin, both expressed as multiples of the laboratory's upper limit of normal (×ULN). That works when everybody starts near normal, because then a peak of 4×ULN means the same thing for every participant. It stops working when baselines are abnormal. A participant who enters the study at 3×ULN and never moves lands in the same quadrant as one who climbed from 0.6×ULN to 3×ULN — the first has no drug effect at all, the second has a fivefold rise. In an abnormal-baseline population the eDISH quadrants fill up with participants who were already there on day one, and the drug signal is buried inside them.
 

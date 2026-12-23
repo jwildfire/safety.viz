@@ -21,7 +21,7 @@ a different subset of participants.
 Find your trial's **baseline** profile in the first column. Everything else
 follows from it.
 
-| Baseline liver profile at enrolment                                                                       | Reach for                                                                               | Vertical scale                       | Where it lives in safety.viz                                                 |
+| Baseline liver profile at enrollment                                                                      | Reach for                                                                               | Vertical scale                       | Where it lives in safety.viz                                                 |
 | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------ | ---------------------------------------------------------------------------- |
 | **Normal ALT and normal bilirubin** (the ordinary case)                                                   | **eDISH scatter** — peak vs peak, Hy's-Law quadrants                                    | ×ULN                                 | Hepatic Safety Explorer, **eDISH / mDISH scatter** view                      |
 | Normal baselines, but **no cases appear** in the Hy's-Law quadrant                                        | **mDISH** — the same scatter, baseline-corrected                                        | ×Baseline (3.8× ALT / 4.8× TB)       | Hepatic Safety Explorer, scatter view, **Display Type → mDISH**              |
@@ -39,7 +39,7 @@ wrong for a population.
   means the same thing for everyone. In an abnormal-baseline trial it means
   nothing: a participant who enrolled at 3×ULN and never moved sits in the same
   quadrant as one who climbed there from 0.6×ULN, and the drug signal disappears
-  into the enrolment criteria.
+  into the enrollment criteria.
 
 - **×Baseline** compares every participant against their own starting point,
   which is exactly what the abnormal-baseline problem calls for — and it

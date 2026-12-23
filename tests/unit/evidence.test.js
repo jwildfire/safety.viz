@@ -694,6 +694,9 @@ describe('evidence.mjs --check with handed results', () => {
     expect(out).toMatch(
       /docs\/evidence\/time-to-event\/evidence\.json is committed but the fresh run produced no records/
     );
-    expect(out.length).toBeGreaterThan(150_000);
+    // The list is longer than those 64 kB, so a cut would be seen. It was
+    // over 150,000 characters while the demo app's tests were in the
+    // repository, and is about 113,000 without them (#438).
+    expect(out.length).toBeGreaterThan(65_536);
   });
 });
