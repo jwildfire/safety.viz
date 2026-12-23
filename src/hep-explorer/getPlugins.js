@@ -96,7 +96,7 @@ export const QUADRANT_MEANINGS = {
   'Cholestatic injury + jaundice':
     'ALP and bilirubin both above their cutpoints — cholestatic injury with loss of liver function. Review each case: no fatality rate has been validated for this range, and only a full case review can rule out other causes such as biliary obstruction.',
   'Bilirubin only':
-    'Bilirubin above its cutpoint with ALP below its own — consider Gilbert syndrome, haemolysis, or hepatocellular injury, which the eDISH screen shows.',
+    'Bilirubin above its cutpoint with ALP below its own — consider Gilbert syndrome, hemolysis, or hepatocellular injury, which the eDISH screen shows.',
   'ALP elevation only':
     'ALP above its cutpoint with bilirubin below its own — a cholestatic signal without jaundice. Bone disease and pregnancy also raise ALP, so check GGT before reading it as liver.',
   'Normal range': 'Neither ALP nor bilirubin above its cutpoint for this participant.'
