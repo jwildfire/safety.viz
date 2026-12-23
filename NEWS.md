@@ -8,9 +8,17 @@ from the section here when the release-candidate PR (dev -> main) merges and is 
 
 # safety.viz v1.15.0 (Upcoming)
 
+**See it move:** the [annotated v1.15.0 demo](https://jwildfire.github.io/obot.roadmap/reports/sv-v1.15.0-demo/) has captures, try-it steps and the detail behind everything below.
+
+A link to the docs site now shows a picture when it is pasted into a chat or a post. No chart, setting or number changed. The chart bundle is byte for byte the one v1.14.0 built, so a page that loads the charts sees no change but the folder name.
+
 ## What's new
 
 - **A link to the docs site shows a picture when it is pasted into a chat or a post.** Every page of the site now carries the link-share tags, with its own title, description and address, and names one picture, served at <https://jwildfire.github.io/safety.viz/share.png>: the site's mark and name beside a Safety Histogram from the live demo. `npm run share-image` remakes the picture from the built site. [#459](https://github.com/jwildfire/safety.viz/issues/459)
+
+## Tests and provenance
+
+2,215 unit tests and 331 browser tests pass. The release bundle is `dist/safety.viz-1.15.0/`, the same bytes as `dist/safety.viz-1.14.0/`, which is unchanged from its tag. No chart source under `src/` changed since v1.14.0. Release preparation: [#461](https://github.com/jwildfire/safety.viz/issues/461).
 
 # safety.viz v1.14.0
 
